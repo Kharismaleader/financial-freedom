@@ -270,7 +270,7 @@ svg text{font-family:inherit}
     <!-- TAB UPDATE -->
     <section id="tab-update" class="tab">
       <div class="card">
-        <h2>✏️ Update Bulanan</h2>
+        <h2>✏️ Update Posisi Bulanan</h2>
         <p class="mut">Isi posisi terbaru — tersimpan langsung ke Tracker Keuangan Bulanan (tab Update Bulanan) dan seluruh aplikasi ikut berubah.</p>
         <label>Tanggal update</label>
         <input id="fTanggal" type="date">
@@ -283,11 +283,20 @@ svg text{font-family:inherit}
         <label>Kas</label>
         <input id="fKas" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 11.000.000,-">
         <div class="hint" id="hKas"></div>
-        <label>Tabungan bulan ini — boleh kosong</label>
+        <button class="btn" id="btnMonthly" onclick="submitMonthly()">💾 Simpan Update Posisi</button>
+        <a class="docbtn" href="https://docs.google.com/spreadsheets/d/1UKZDspklBYb_q6IYT5RUXZrwb3A_eyIbUsuvytRz9Zw/edit" target="_blank" rel="noopener"><span class="ic">📊</span><span><span class="t">Tracker Keuangan Bulanan</span><br><span class="d">Google Sheets — sumber data aplikasi ini</span></span><span class="go">Buka ›</span></a>
+      </div>
+
+      <div class="card">
+        <h2>📝 Catatan Tabungan Bulanan</h2>
+        <p class="mut">Terpisah dari update posisi — ini <b>catatan saja</b>: mencatat berapa yang ditabung pada bulan tersebut, tanpa mengubah deposito, saham, atau kas.</p>
+        <label>Tanggal catatan</label>
+        <input id="fTanggalTab" type="date">
+        <label>Tabungan bulan ini</label>
         <input id="fTabungan" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 0,-">
         <div class="hint" id="hTabungan"></div>
-        <button class="btn" id="btnMonthly" onclick="submitMonthly()">💾 Simpan Update Bulanan</button>
-        <a class="docbtn" href="https://docs.google.com/spreadsheets/d/1UKZDspklBYb_q6IYT5RUXZrwb3A_eyIbUsuvytRz9Zw/edit" target="_blank" rel="noopener"><span class="ic">📊</span><span><span class="t">Tracker Keuangan Bulanan</span><br><span class="d">Google Sheets — sumber data aplikasi ini</span></span><span class="go">Buka ›</span></a>
+        <button class="btn" id="btnSavings" onclick="submitSavings()">📝 Simpan Catatan Tabungan</button>
+        <p class="mut" id="lastSaving" style="margin-top:8px"></p>
       </div>
     </section>
 
@@ -501,6 +510,12 @@ function render(){
   document.getElementById('fSaham').value = fmtInput(p.saham);
   document.getElementById('fKas').value = fmtInput(p.kas);
   ['fDeposito','fSaham','fKas','fTabungan'].forEach(bindMoney);
+  // Catatan tabungan terakhir yang tercatat
+  var lastSav = null;
+  (DATA.riwayat || []).forEach(function(r){ if (r.tabungan > 0) lastSav = r; });
+  document.getElementById('lastSaving').innerHTML = lastSav
+    ? 'Catatan terakhir: <b>' + bulanLabel(lastSav.tanggal) + '</b> — ' + fmt(lastSav.tabungan)
+    : 'Belum ada catatan tabungan yang tersimpan.';
 
   renderChart();
   var rows = DATA.riwayat.slice().reverse().map(function(r){
@@ -601,18 +616,31 @@ function post(body, btn){
 
 function submitMonthly(){
   var btn = document.getElementById('btnMonthly'); btn._old = btn.textContent;
-  var tabEl = document.getElementById('fTabungan');
   var body = {
     action: 'monthly',
     tanggal: document.getElementById('fTanggal').value,
     deposito: parseRp(document.getElementById('fDeposito')),
     saham: parseRp(document.getElementById('fSaham')),
-    kas: parseRp(document.getElementById('fKas')),
-    tabungan: String(tabEl.value||'').replace(/[^\d]/g,'') === '' ? '' : parseRp(tabEl)
+    kas: parseRp(document.getElementById('fKas'))
   };
   if(!body.tanggal){ toast('Pilih tanggal update dulu'); return; }
   post(body, btn).then(function(d){
-    if(d){ toast('✓ Tersimpan: ' + (d.written || 'update bulanan')); go('home'); }
+    if(d){ toast('✓ Tersimpan: ' + (d.written || 'update posisi')); go('home'); }
+  });
+}
+
+function submitSavings(){
+  var btn = document.getElementById('btnSavings'); btn._old = btn.textContent;
+  var tabEl = document.getElementById('fTabungan');
+  var body = {
+    action: 'savings',
+    tanggal: document.getElementById('fTanggalTab').value,
+    tabungan: String(tabEl.value||'').replace(/[^\d]/g,'') === '' ? '' : parseRp(tabEl)
+  };
+  if(!body.tanggal){ toast('Pilih tanggal catatan dulu'); return; }
+  if(body.tabungan === ''){ toast('Isi dulu jumlah tabungannya'); return; }
+  post(body, btn).then(function(d){
+    if(d){ toast('✓ ' + (d.written || 'Catatan tabungan tersimpan')); }
   });
 }
 
@@ -641,6 +669,8 @@ function boot(){
   if(!key()){ showGate(); return; }
   var t = document.getElementById('fTanggal');
   if(t && !t.value){ var d = new Date(); t.value = d.toISOString().slice(0,10); }
+  var tt = document.getElementById('fTanggalTab');
+  if(tt && !tt.value){ var d2 = new Date(); tt.value = d2.toISOString().slice(0,10); }
   loadData();
 }
 boot();
