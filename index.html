@@ -96,6 +96,9 @@ nav button.on{color:var(--green2);font-weight:700}
 .tab{display:none} .tab.on{display:block}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;background:var(--green);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50;max-width:88vw;text-align:center}
 .toast.show{opacity:1}
+#langBar{position:fixed;top:10px;right:10px;z-index:60;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#langBar button{border:none;background:none;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer;font-family:inherit}
+#langBar button.on{background:var(--green);color:#fff}
 .gate{margin-top:40px;text-align:center}
 .gate .lock{font-size:52px}
 .mut{color:var(--mute);font-size:12.5px;line-height:1.6}
@@ -108,16 +111,17 @@ svg text{font-family:inherit}
 </style>
 </head>
 <body>
+<div id="langBar"><button data-lang="id" onclick="setLang('id')">ID</button><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="jp" onclick="setLang('jp')">JP</button></div>
 <div class="wrap">
 
   <!-- GATE -->
   <div id="gate" class="card gate" style="display:none">
     <div class="lock">🔐</div>
     <h2 style="font-size:18px">Financial Freedom</h2>
-    <p class="mut">Masukkan kode akses keluarga untuk membuka data.<br>Kode cukup dimasukkan sekali per perangkat.</p>
-    <label style="text-align:left">Kode akses</label>
+    <p class="mut" data-i18n="gate_text">Masukkan kode akses keluarga untuk membuka data.<br>Kode cukup dimasukkan sekali per perangkat.</p>
+    <label style="text-align:left" data-i18n="gate_label">Kode akses</label>
     <input id="keyInput" type="password" autocomplete="off" placeholder="••••••••">
-    <button class="btn" onclick="saveKey()">Buka Aplikasi</button>
+    <button class="btn" onclick="saveKey()" data-i18n="gate_btn">Buka Aplikasi</button>
     <p class="mut" id="gateErr" style="color:var(--red);margin-top:8px"></p>
   </div>
 
@@ -139,163 +143,163 @@ svg text{font-family:inherit}
     <!-- TAB GAMBARAN -->
     <section id="tab-home" class="tab on">
       <div class="grid2">
-        <div class="stat"><div class="lbl">🏦 Deposito</div><div class="big" id="gDepo">—</div>
+        <div class="stat"><div class="lbl" data-i18n="st_depo">🏦 Deposito</div><div class="big" id="gDepo">—</div>
           <div class="bar" style="margin:6px 0 4px"><i id="gDepoBar" style="width:0%"></i></div>
           <div class="sub" id="gDepoSub">—</div></div>
-        <div class="stat"><div class="lbl">📈 Saham</div><div class="big" id="gSaham">—</div>
+        <div class="stat"><div class="lbl" data-i18n="st_saham">📈 Saham</div><div class="big" id="gSaham">—</div>
           <div class="bar blue" style="margin:6px 0 4px"><i id="gSahamBar" style="width:0%"></i></div>
           <div class="sub" id="gSahamSub">—</div></div>
-        <div class="stat"><div class="lbl">🏠 Total Aset</div><div class="big" id="gAset">—</div>
+        <div class="stat"><div class="lbl" data-i18n="st_aset">🏠 Total Aset</div><div class="big" id="gAset">—</div>
           <div class="sub" id="gAsetSub">—</div></div>
-        <div class="stat"><div class="lbl">💎 Kekayaan Bersih</div><div class="big" id="gEkuitas">—</div>
+        <div class="stat"><div class="lbl" data-i18n="st_ekuitas">💎 Kekayaan Bersih</div><div class="big" id="gEkuitas">—</div>
           <div class="sub" id="gEkuitasSub">—</div></div>
       </div>
 
       <div class="card">
-        <h2>🎉 Progress Utang — Kabar Baik</h2>
+        <h2 data-i18n="home_debt_h">🎉 Progress Utang — Kabar Baik</h2>
         <span class="badge" id="gLunasBadge">10 / 10 LUNAS</span>
         <p class="mut" style="margin-top:8px" id="gLunasNote">—</p>
-        <div class="kv" style="margin-top:6px"><span class="k">Jual/Beli Tanah — terbayar <span id="gTanahPct">—</span></span><span class="v" id="gTanahVal">—</span></div>
+        <div class="kv" style="margin-top:6px"><span class="k"><span data-i18n="home_land_paid">Jual/Beli Tanah — terbayar</span> <span id="gTanahPct">—</span></span><span class="v" id="gTanahVal">—</span></div>
         <div class="bar amber"><i id="gTanahBar" style="width:0%"></i></div>
-        <p class="note">Jadwal tanah: Rp100 jt Des 2027–2030 + Rp150 jt Des 2031. Pinjaman Bg. David Rp72 jt — rencana lunas Jan 2027. Rincian lengkap di tab 💳 Utang.</p>
+        <p class="note" data-i18n="home_land_note">Jadwal tanah: Rp100 jt Des 2027–2030 + Rp150 jt Des 2031. Pinjaman Bg. David Rp72 jt — rencana lunas Jan 2027. Rincian lengkap di tab 💳 Utang.</p>
       </div>
 
       <div class="card">
-        <h2>⚙️ Mesin Akumulasi per Tahun</h2>
+        <h2 data-i18n="eng_h">⚙️ Mesin Akumulasi per Tahun</h2>
         <table>
-          <tr><th>Sumber</th><th>Per bulan</th><th>Per tahun</th></tr>
-          <tr><td>Tabungan dari gaji (bersih Rp35–40 jt − pengeluaran ± Rp22 jt)</td><td>Rp13–18 jt</td><td>Rp156–216 jt</td></tr>
-          <tr><td>Bonus 2× setahun @ Rp50–70 jt (Agu & Des)</td><td>—</td><td>Rp100–140 jt</td></tr>
-          <tr><td><b>Total potensi akumulasi</b></td><td><b>± Rp21,3–29,7 jt</b></td><td><b>Rp256–356 jt</b></td></tr>
+          <tr><th data-i18n="eng_th1">Sumber</th><th data-i18n="eng_th2">Per bulan</th><th data-i18n="eng_th3">Per tahun</th></tr>
+          <tr><td data-i18n="eng_r1">Tabungan dari gaji (bersih Rp35–40 jt − pengeluaran ± Rp22 jt)</td><td data-i18n="eng_r1_m">Rp13–18 jt</td><td data-i18n="eng_r1_y">Rp156–216 jt</td></tr>
+          <tr><td data-i18n="eng_r2">Bonus 2× setahun @ Rp50–70 jt (Agu & Des)</td><td>—</td><td data-i18n="eng_r2_y">Rp100–140 jt</td></tr>
+          <tr><td data-i18n="eng_r3"><b>Total potensi akumulasi</b></td><td data-i18n="eng_r3_m"><b>± Rp21,3–29,7 jt</b></td><td data-i18n="eng_r3_y"><b>Rp256–356 jt</b></td></tr>
         </table>
       </div>
 
       <div class="card">
-        <h2>🏁 Milestone Deposito <span class="r">skenario tengah, sudah dikurangi hutang</span></h2>
+        <h2><span data-i18n="ms_h">🏁 Milestone Deposito</span> <span class="r" data-i18n="ms_r">skenario tengah, sudah dikurangi hutang</span></h2>
         <div class="steps">
-          <div class="step"><div class="when">± Agu 2028</div><div class="what"><b>Rp500 jt</b><br>Return ± Rp2,5 jt/bln</div></div>
-          <div class="step"><div class="when">± Agu 2030</div><div class="what"><b>Rp1 miliar</b><br>Return ± Rp5 jt/bln</div></div>
-          <div class="step"><div class="when">± Okt 2033</div><div class="what"><b>Rp2 miliar</b><br><b>Rp10 jt/bln bersih 🎉</b></div></div>
+          <div class="step"><div class="when" data-i18n="ms1_when">± Agu 2028</div><div class="what" data-i18n="ms1_what"><b>Rp500 jt</b><br>Return ± Rp2,5 jt/bln</div></div>
+          <div class="step"><div class="when" data-i18n="ms2_when">± Agu 2030</div><div class="what" data-i18n="ms2_what"><b>Rp1 miliar</b><br>Return ± Rp5 jt/bln</div></div>
+          <div class="step"><div class="when" data-i18n="ms3_when">± Okt 2033</div><div class="what" data-i18n="ms3_what"><b>Rp2 miliar</b><br><b>Rp10 jt/bln bersih 🎉</b></div></div>
         </div>
-        <p class="note" style="margin-top:9px">Rentang skenario: Rp1 M antara Nov 2029 – Agu 2031; Rp2 M antara Des 2032 – Des 2034. Bila usaha ikut menyumbang +Rp10 jt/bln dari tahun ke-3: Rp1 M ± Jan 2030, Rp2 M ± Agu 2032.</p>
+        <p class="note" style="margin-top:9px" data-i18n="ms_note">Rentang skenario: Rp1 M antara Nov 2029 – Agu 2031; Rp2 M antara Des 2032 – Des 2034. Bila usaha ikut menyumbang +Rp10 jt/bln dari tahun ke-3: Rp1 M ± Jan 2030, Rp2 M ± Agu 2032.</p>
       </div>
 
       <div class="card">
-        <h2>📊 Riwayat Aset Likuid</h2>
+        <h2 data-i18n="chart_h">📊 Riwayat Aset Likuid</h2>
         <div id="chart"></div>
         <div id="rTable" style="margin-top:8px"></div>
       </div>
 
       <div class="card">
-        <h2>📄 Dokumen Kami</h2>
-        <a class="docbtn" href="https://drive.google.com/file/d/1nDSL89x-fJlsME5vGtWm2UoCC38cRCRI/view" target="_blank" rel="noopener"><span class="ic">🖼️</span><span><span class="t">Infografik Roadmap (PDF)</span><br><span class="d">Ringkasan 1 halaman — versi cetak halaman ini</span></span><span class="go">Buka ›</span></a>
-        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d">5 halaman: proyeksi, skenario, fase & jadwal hutang</span></span><span class="go">Buka ›</span></a>
+        <h2 data-i18n="docs_h">📄 Dokumen Kami</h2>
+        <a class="docbtn" href="https://drive.google.com/file/d/1nDSL89x-fJlsME5vGtWm2UoCC38cRCRI/view" target="_blank" rel="noopener"><span class="ic">🖼️</span><span><span class="t" data-i18n="doc_info_t">Infografik Roadmap (PDF)</span><br><span class="d" data-i18n="doc_info_d_home">Ringkasan 1 halaman — versi cetak halaman ini</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
+        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t" data-i18n="doc_road_t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d" data-i18n="doc_road_d_home">5 halaman: proyeksi, skenario, fase & jadwal hutang</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
       </div>
     </section>
 
     <!-- TAB ASET -->
     <section id="tab-aset" class="tab">
       <div class="pcard" style="text-align:center;padding:30px 16px 24px">
-        <div class="name" style="letter-spacing:1px">🏠 TOTAL ASET KELUARGA</div>
+        <div class="name" style="letter-spacing:1px" data-i18n="aset_total_lbl">🏠 TOTAL ASET KELUARGA</div>
         <div class="val" id="aBig" style="font-size:42px;margin:10px 0 6px">—</div>
-        <div class="note">Tanah, bangunan, modal kerja, deposito, saham & kas — sesuai rincian di Tracker Keuangan Bulanan.</div>
+        <div class="note" data-i18n="aset_note">Tanah, bangunan, modal kerja, deposito, saham & kas — sesuai rincian di Tracker Keuangan Bulanan.</div>
       </div>
 
       <div class="card">
-        <h2>💎 Kekayaan Bersih</h2>
-        <div class="kv"><span class="k">Total aset</span><span class="v" id="aTotal">—</span></div>
-        <div class="kv"><span class="k">Dikurangi: sisa utang</span><span class="v" id="aUtang" style="color:var(--red)">—</span></div>
-        <div class="kv"><span class="k"><b>Kekayaan bersih (ekuitas)</b></span><span class="v" id="aEkuitas" style="font-size:17px">—</span></div>
-        <div class="kv"><span class="k">DER (utang vs ekuitas — sehat bila &lt; 100%)</span><span class="v" id="aDer">—</span></div>
-        <div class="kv"><span class="k">Utang / total aset</span><span class="v" id="aDerAset">—</span></div>
+        <h2 data-i18n="aset_net_h">💎 Kekayaan Bersih</h2>
+        <div class="kv"><span class="k" data-i18n="kv_total_aset">Total aset</span><span class="v" id="aTotal">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kv_minus_utang">Dikurangi: sisa utang</span><span class="v" id="aUtang" style="color:var(--red)">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kv_net"><b>Kekayaan bersih (ekuitas)</b></span><span class="v" id="aEkuitas" style="font-size:17px">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kv_der">DER (utang vs ekuitas — sehat bila &lt; 100%)</span><span class="v" id="aDer">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kv_der_aset">Utang / total aset</span><span class="v" id="aDerAset">—</span></div>
       </div>
 
       <div class="card">
-        <h2>📄 Dokumen Kami</h2>
-        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d">Rincian aset & posisi keuangan keluarga</span></span><span class="go">Buka ›</span></a>
-        <a class="docbtn" href="https://drive.google.com/file/d/1nDSL89x-fJlsME5vGtWm2UoCC38cRCRI/view" target="_blank" rel="noopener"><span class="ic">🖼️</span><span><span class="t">Infografik Roadmap (PDF)</span><br><span class="d">Ringkasan 1 halaman</span></span><span class="go">Buka ›</span></a>
+        <h2 data-i18n="docs_h">📄 Dokumen Kami</h2>
+        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t" data-i18n="doc_road_t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d" data-i18n="doc_road_d_aset">Rincian aset & posisi keuangan keluarga</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
+        <a class="docbtn" href="https://drive.google.com/file/d/1nDSL89x-fJlsME5vGtWm2UoCC38cRCRI/view" target="_blank" rel="noopener"><span class="ic">🖼️</span><span><span class="t" data-i18n="doc_info_t">Infografik Roadmap (PDF)</span><br><span class="d" data-i18n="doc_info_d_short">Ringkasan 1 halaman</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
       </div>
     </section>
 
     <!-- TAB UTANG -->
     <section id="tab-utang" class="tab">
       <div class="card">
-        <h2>💳 Utang Berjalan <span class="r" id="uSisaTotal">—</span></h2>
+        <h2><span data-i18n="utang_h">💳 Utang Berjalan</span> <span class="r" id="uSisaTotal">—</span></h2>
         <div id="uList"></div>
       </div>
 
       <div class="card">
-        <h2>🗓️ Jadwal Pembayaran <span class="r">bebas hutang Des 2031</span></h2>
-        <p class="mut" style="margin-bottom:4px">Sudah membayar? Tekan <b>Tandai Lunas</b> — status & sisa utang di Tracker langsung diperbarui. Salah tekan? Bisa dibatalkan.</p>
+        <h2><span data-i18n="jad_h">🗓️ Jadwal Pembayaran</span> <span class="r" data-i18n="jad_r">bebas hutang Des 2031</span></h2>
+        <p class="mut" style="margin-bottom:4px" data-i18n="jad_note">Sudah membayar? Tekan <b>Tandai Lunas</b> — status & sisa utang di Tracker langsung diperbarui. Salah tekan? Bisa dibatalkan.</p>
         <div id="jEdit"></div>
       </div>
 
       <div class="card">
-        <h2>✅ Utang Sudah Lunas <span class="r">jangka pendek — semua selesai</span></h2>
-        <span class="badge">10 / 10 LUNAS 🎉</span>
+        <h2><span data-i18n="lunas_h">✅ Utang Sudah Lunas</span> <span class="r" data-i18n="lunas_r">jangka pendek — semua selesai</span></h2>
+        <span class="badge" data-i18n="lunas_badge">10 / 10 LUNAS 🎉</span>
         <div id="lTable" style="margin-top:10px"></div>
-        <p class="note" style="margin-top:8px">Total pokok yang sudah dilunasi: <b id="lTotal">—</b>. Prestasi besar keluarga — fondasi roadmap ini.</p>
+        <p class="note" style="margin-top:8px"><span data-i18n="lunas_total_pre">Total pokok yang sudah dilunasi:</span> <b id="lTotal">—</b><span data-i18n="lunas_total_post">. Prestasi besar keluarga — fondasi roadmap ini.</span></p>
       </div>
 
       <div class="card">
-        <h2>📄 Dokumen Kami</h2>
-        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d">Jadwal & strategi pelunasan hutang</span></span><span class="go">Buka ›</span></a>
+        <h2 data-i18n="docs_h">📄 Dokumen Kami</h2>
+        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t" data-i18n="doc_road_t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d" data-i18n="doc_road_d_utang">Jadwal & strategi pelunasan hutang</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
       </div>
     </section>
 
     <!-- TAB SEWA -->
     <section id="tab-sewa" class="tab">
       <div class="card" style="border-color:var(--gold)">
-        <h2>🤝 Harga Sewa — FIX</h2>
+        <h2 data-i18n="sewa_h">🤝 Harga Sewa — FIX</h2>
         <div style="text-align:center;padding:6px 0 2px">
-          <div style="font-size:34px;font-weight:800;color:var(--dark)">Rp60 jt<span style="font-size:16px;font-weight:600"> / tahun</span></div>
-          <div class="mut">FLAT 5 tahun — tanpa kenaikan</div>
+          <div style="font-size:34px;font-weight:800;color:var(--dark)"><span id="sewaBig">Rp60 jt</span><span style="font-size:16px;font-weight:600" data-i18n="sewa_peryear"> / tahun</span></div>
+          <div class="mut" data-i18n="sewa_flat">FLAT 5 tahun — tanpa kenaikan</div>
         </div>
-        <div class="kv"><span class="k">Paket</span><span class="v">Tanah atas 1.100 m² + kolam & tanah bawah 1.200 m² (total 2.300 m²)</span></div>
-        <div class="kv"><span class="k">Total 5 tahun</span><span class="v">Rp300 jt — lunas di muka saat serah terima</span></div>
-        <div class="kv"><span class="k">Deposit</span><span class="v">Rp15 jt (3 bulan) — dikembalikan di akhir masa bila tidak ada kerusakan</span></div>
-        <div class="kv"><span class="k">Status</span><span class="v">Pitching 23 Nov 2026 — draf kontrak v2</span></div>
-        <div class="kv" style="margin-top:6px"><span class="k">💡 Simulasi bila lunas diterima & masuk deposito</span></div>
+        <div class="kv"><span class="k" data-i18n="sewa_pkg_k">Paket</span><span class="v" data-i18n="sewa_pkg_v">Tanah atas 1.100 m² + kolam & tanah bawah 1.200 m² (total 2.300 m²)</span></div>
+        <div class="kv"><span class="k" data-i18n="sewa_tot_k">Total 5 tahun</span><span class="v" data-i18n="sewa_tot_v">Rp300 jt — lunas di muka saat serah terima</span></div>
+        <div class="kv"><span class="k" data-i18n="sewa_dep_k">Deposit</span><span class="v" data-i18n="sewa_dep_v">Rp15 jt (3 bulan) — dikembalikan di akhir masa bila tidak ada kerusakan</span></div>
+        <div class="kv"><span class="k" data-i18n="sewa_status_k">Status</span><span class="v" data-i18n="sewa_status_v">Pitching 23 Nov 2026 — draf kontrak v2</span></div>
+        <div class="kv" style="margin-top:6px"><span class="k" data-i18n="sewa_sim_k">💡 Simulasi bila lunas diterima & masuk deposito</span></div>
         <p class="mut" id="simSewa">—</p>
       </div>
 
       <div class="card">
-        <h2>📄 Dokumen Kami</h2>
-        <a class="docbtn" href="https://drive.google.com/file/d/1JS-dqCFTOPtSKUSWLVocZLfe7slv4PN2/view" target="_blank" rel="noopener"><span class="ic">📋</span><span><span class="t">Penawaran & Estimasi Sewa (PDF)</span><br><span class="d">Brosur 5 halaman untuk calon penyewa + peta lokasi</span></span><span class="go">Buka ›</span></a>
-        <a class="docbtn" href="https://drive.google.com/file/d/1IBc0es84eU9J0easIIokDbLfP1YPnEv2/view" target="_blank" rel="noopener"><span class="ic">📜</span><span><span class="t">Rancangan Kontrak Sewa v2 (PDF)</span><br><span class="d">Paket tanah atas + kolam — Rp60 jt/tahun, lunas di muka</span></span><span class="go">Buka ›</span></a>
-        <a class="docbtn" href="https://drive.google.com/file/d/1KMK05A2nDCBv3PSrZe1SJR4bPEHg57rU/view" target="_blank" rel="noopener"><span class="ic">🎤</span><span><span class="t">Kata Kunci Pitching (PDF)</span><br><span class="d">2 halaman huruf besar — bahan bicara ke calon penyewa</span></span><span class="go">Buka ›</span></a>
+        <h2 data-i18n="docs_h">📄 Dokumen Kami</h2>
+        <a class="docbtn" href="https://drive.google.com/file/d/1JS-dqCFTOPtSKUSWLVocZLfe7slv4PN2/view" target="_blank" rel="noopener"><span class="ic">📋</span><span><span class="t" data-i18n="doc_offer_t">Penawaran & Estimasi Sewa (PDF)</span><br><span class="d" data-i18n="doc_offer_d">Brosur 5 halaman untuk calon penyewa + peta lokasi</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
+        <a class="docbtn" href="https://drive.google.com/file/d/1IBc0es84eU9J0easIIokDbLfP1YPnEv2/view" target="_blank" rel="noopener"><span class="ic">📜</span><span><span class="t" data-i18n="doc_contract_t">Rancangan Kontrak Sewa v2 (PDF)</span><br><span class="d" data-i18n="doc_contract_d">Paket tanah atas + kolam — Rp60 jt/tahun, lunas di muka</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
+        <a class="docbtn" href="https://drive.google.com/file/d/1KMK05A2nDCBv3PSrZe1SJR4bPEHg57rU/view" target="_blank" rel="noopener"><span class="ic">🎤</span><span><span class="t" data-i18n="doc_pitch_t">Kata Kunci Pitching (PDF)</span><br><span class="d" data-i18n="doc_pitch_d">2 halaman huruf besar — bahan bicara ke calon penyewa</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
       </div>
     </section>
 
     <!-- TAB UPDATE -->
     <section id="tab-update" class="tab">
       <div class="card">
-        <h2>✏️ Update Posisi Bulanan</h2>
-        <p class="mut">Isi posisi terbaru — tersimpan langsung ke Tracker Keuangan Bulanan (tab Update Bulanan) dan seluruh aplikasi ikut berubah.</p>
-        <label>Tanggal update</label>
+        <h2 data-i18n="upd_h">✏️ Update Posisi Bulanan</h2>
+        <p class="mut" data-i18n="upd_note">Isi posisi terbaru — tersimpan langsung ke Tracker Keuangan Bulanan (tab Update Bulanan) dan seluruh aplikasi ikut berubah.</p>
+        <label data-i18n="lbl_tanggal">Tanggal update</label>
         <input id="fTanggal" type="date">
-        <label>Deposito</label>
+        <label data-i18n="lbl_deposito">Deposito</label>
         <input id="fDeposito" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 103.000.000,-">
         <div class="hint" id="hDeposito"></div>
-        <label>Saham</label>
+        <label data-i18n="lbl_saham">Saham</label>
         <input id="fSaham" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 158.000.000,-">
         <div class="hint" id="hSaham"></div>
-        <label>Kas</label>
+        <label data-i18n="lbl_kas">Kas</label>
         <input id="fKas" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 11.000.000,-">
         <div class="hint" id="hKas"></div>
-        <button class="btn" id="btnMonthly" onclick="submitMonthly()">💾 Simpan Update Posisi</button>
-        <a class="docbtn" href="https://docs.google.com/spreadsheets/d/1UKZDspklBYb_q6IYT5RUXZrwb3A_eyIbUsuvytRz9Zw/edit" target="_blank" rel="noopener"><span class="ic">📊</span><span><span class="t">Tracker Keuangan Bulanan</span><br><span class="d">Google Sheets — sumber data aplikasi ini</span></span><span class="go">Buka ›</span></a>
+        <button class="btn" id="btnMonthly" onclick="submitMonthly()" data-i18n="btn_save_pos">💾 Simpan Update Posisi</button>
+        <a class="docbtn" href="https://docs.google.com/spreadsheets/d/1UKZDspklBYb_q6IYT5RUXZrwb3A_eyIbUsuvytRz9Zw/edit" target="_blank" rel="noopener"><span class="ic">📊</span><span><span class="t" data-i18n="doc_tracker_t">Tracker Keuangan Bulanan</span><br><span class="d" data-i18n="doc_tracker_d">Google Sheets — sumber data aplikasi ini</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
       </div>
 
       <div class="card">
-        <h2>📝 Catatan Tabungan Bulanan</h2>
-        <p class="mut">Terpisah dari update posisi — ini <b>catatan saja</b>: mencatat berapa yang ditabung pada bulan tersebut, tanpa mengubah deposito, saham, atau kas.</p>
-        <label>Tanggal catatan</label>
+        <h2 data-i18n="sav_h">📝 Catatan Tabungan Bulanan</h2>
+        <p class="mut" data-i18n="sav_note">Terpisah dari update posisi — ini <b>catatan saja</b>: mencatat berapa yang ditabung pada bulan tersebut, tanpa mengubah deposito, saham, atau kas.</p>
+        <label data-i18n="lbl_tanggal_cat">Tanggal catatan</label>
         <input id="fTanggalTab" type="date">
-        <label>Tabungan bulan ini</label>
+        <label data-i18n="lbl_tabungan">Tabungan bulan ini</label>
         <input id="fTabungan" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 0,-">
         <div class="hint" id="hTabungan"></div>
-        <button class="btn" id="btnSavings" onclick="submitSavings()">📝 Simpan Catatan Tabungan</button>
+        <button class="btn" id="btnSavings" onclick="submitSavings()" data-i18n="btn_save_sav">📝 Simpan Catatan Tabungan</button>
         <p class="mut" id="lastSaving" style="margin-top:8px"></p>
       </div>
     </section>
@@ -303,47 +307,47 @@ svg text{font-family:inherit}
     <!-- TAB RENCANA -->
     <section id="tab-plan" class="tab">
       <div class="card">
-        <h2>🗺️ Rencana Besar Kami</h2>
-        <div class="plan"><h3>🍽️ TOTA Cafe & Resto — hidupkan lagi</h3>
-          <p>Di tanah atas pinggir Jalan Lintas Parapat (rating Google Maps 4,7 dari 83 ulasan). Saat ini tutup/terbengkalai — dihidupkan sendiri atau disewakan (lihat tab 🏷️ Sewa).</p></div>
-        <div class="plan"><h3>🏊 Kolam Renang Tota — aktifkan lagi</h3>
-          <p>Di tanah bawah, tepat di belakang resto. Non-operasional saat ini; bisa diaktifkan sendiri atau oleh penyewa dengan biaya penyewa (sudah diatur di draf kontrak).</p></div>
-        <div class="plan"><h3>🐔 Peternakan ayam terpantau digital</h3>
-          <p>Di lahan kosong 2.500 m² — kandang modern dengan pemantauan digital sebagai usaha ketiga keluarga.</p></div>
-        <div class="plan"><h3>🏦 Mesin utamanya: deposito</h3>
-          <p>Tabungan rutin + bonus 2× setahun (Agu & Des @ Rp50–70 jt) + hasil usaha/sewa, dikurangi jadwal hutang — menuju deposito Rp2 M = return bersih Rp10 jt/bulan.</p></div>
+        <h2 data-i18n="plan_h">🗺️ Rencana Besar Kami</h2>
+        <div class="plan"><h3 data-i18n="plan1_t">🍽️ TOTA Cafe & Resto — hidupkan lagi</h3>
+          <p data-i18n="plan1_p">Di tanah atas pinggir Jalan Lintas Parapat (rating Google Maps 4,7 dari 83 ulasan). Saat ini tutup/terbengkalai — dihidupkan sendiri atau disewakan (lihat tab 🏷️ Sewa).</p></div>
+        <div class="plan"><h3 data-i18n="plan2_t">🏊 Kolam Renang Tota — aktifkan lagi</h3>
+          <p data-i18n="plan2_p">Di tanah bawah, tepat di belakang resto. Non-operasional saat ini; bisa diaktifkan sendiri atau oleh penyewa dengan biaya penyewa (sudah diatur di draf kontrak).</p></div>
+        <div class="plan"><h3 data-i18n="plan3_t">🐔 Peternakan ayam terpantau digital</h3>
+          <p data-i18n="plan3_p">Di lahan kosong 2.500 m² — kandang modern dengan pemantauan digital sebagai usaha ketiga keluarga.</p></div>
+        <div class="plan"><h3 data-i18n="plan4_t">🏦 Mesin utamanya: deposito</h3>
+          <p data-i18n="plan4_p">Tabungan rutin + bonus 2× setahun (Agu & Des @ Rp50–70 jt) + hasil usaha/sewa, dikurangi jadwal hutang — menuju deposito Rp2 M = return bersih Rp10 jt/bulan.</p></div>
       </div>
 
       <div class="card">
-        <h2>📌 Langkah Terdekat</h2>
-        <div class="plan"><h3>Des 2026 — Bonus Desember</h3><p>Bonus Rp50–70 jt masuk; alokasi diputuskan bersama (cadangan pelunasan Bg. David).</p></div>
-        <div class="plan"><h3>Jan 2027 — Lunas Bg. David Rp72 jt</h3><p>Utang personal terakhir selesai; sisa utang tinggal tanah saja.</p></div>
-        <div class="plan"><h3>2027 — Saham bisa dicairkan</h3><p>Saham bebas dari kunci — putuskan: pindah ke deposito atau tetap di saham.</p></div>
-        <div class="plan"><h3>Des 2031 — Bebas hutang</h3><p>Pembayaran tanah terakhir Rp150 jt; setelah itu seluruh tabungan + bonus fokus ke deposito.</p></div>
+        <h2 data-i18n="steps_h">📌 Langkah Terdekat</h2>
+        <div class="plan"><h3 data-i18n="step1_t">Des 2026 — Bonus Desember</h3><p data-i18n="step1_p">Bonus Rp50–70 jt masuk; alokasi diputuskan bersama (cadangan pelunasan Bg. David).</p></div>
+        <div class="plan"><h3 data-i18n="step2_t">Jan 2027 — Lunas Bg. David Rp72 jt</h3><p data-i18n="step2_p">Utang personal terakhir selesai; sisa utang tinggal tanah saja.</p></div>
+        <div class="plan"><h3 data-i18n="step3_t">2027 — Saham bisa dicairkan</h3><p data-i18n="step3_p">Saham bebas dari kunci — putuskan: pindah ke deposito atau tetap di saham.</p></div>
+        <div class="plan"><h3 data-i18n="step4_t">Des 2031 — Bebas hutang</h3><p data-i18n="step4_p">Pembayaran tanah terakhir Rp150 jt; setelah itu seluruh tabungan + bonus fokus ke deposito.</p></div>
       </div>
 
       <div class="card">
-        <h2>📄 Dokumen Kami</h2>
-        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d">5 halaman: fase, skenario & pertanyaan diskusi</span></span><span class="go">Buka ›</span></a>
-        <a class="docbtn" href="https://drive.google.com/file/d/1nDSL89x-fJlsME5vGtWm2UoCC38cRCRI/view" target="_blank" rel="noopener"><span class="ic">🖼️</span><span><span class="t">Infografik Roadmap (PDF)</span><br><span class="d">Ringkasan 1 halaman</span></span><span class="go">Buka ›</span></a>
+        <h2 data-i18n="docs_h">📄 Dokumen Kami</h2>
+        <a class="docbtn" href="https://drive.google.com/file/d/1WcaAqHFNdf_xRsd5ELROXDq52un4pmL5/view" target="_blank" rel="noopener"><span class="ic">🗺️</span><span><span class="t" data-i18n="doc_road_t">Roadmap Keuangan Lengkap (PDF)</span><br><span class="d" data-i18n="doc_road_d_plan">5 halaman: fase, skenario & pertanyaan diskusi</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
+        <a class="docbtn" href="https://drive.google.com/file/d/1nDSL89x-fJlsME5vGtWm2UoCC38cRCRI/view" target="_blank" rel="noopener"><span class="ic">🖼️</span><span><span class="t" data-i18n="doc_info_t">Infografik Roadmap (PDF)</span><br><span class="d" data-i18n="doc_info_d_short">Ringkasan 1 halaman</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
       </div>
     </section>
 
     <div class="foot">
-      <div class="mut">Sumber data: Tracker Keuangan Bulanan (Google Sheets) — folder Financial Freedom.<br>Terakhir dimuat: <span id="fTime">—</span></div>
-      <button onclick="loadData(true)">↻ Muat ulang</button>
-      <button onclick="resetKey()">Ganti kode akses</button>
+      <div class="mut"><span data-i18n="foot_src">Sumber data: Tracker Keuangan Bulanan (Google Sheets) — folder Financial Freedom.</span><br><span data-i18n="foot_loaded">Terakhir dimuat:</span> <span id="fTime">—</span></div>
+      <button onclick="loadData(true)" data-i18n="btn_reload">↻ Muat ulang</button>
+      <button onclick="resetKey()" data-i18n="btn_change_key">Ganti kode akses</button>
     </div>
   </div>
 </div>
 
 <nav id="nav" style="display:none">
-  <button id="n-home" class="on" onclick="go('home')"><span class="ic">🏠</span>Home</button>
-  <button id="n-aset" onclick="go('aset')"><span class="ic">🏦</span>Aset</button>
-  <button id="n-utang" onclick="go('utang')"><span class="ic">💳</span>Utang</button>
-  <button id="n-sewa" onclick="go('sewa')"><span class="ic">🏷️</span>Sewa</button>
-  <button id="n-update" onclick="go('update')"><span class="ic">✏️</span>Update</button>
-  <button id="n-plan" onclick="go('plan')"><span class="ic">🗺️</span>Rencana</button>
+  <button id="n-home" class="on" onclick="go('home')"><span class="ic">🏠</span><span data-i18n="nav_home">Home</span></button>
+  <button id="n-aset" onclick="go('aset')"><span class="ic">🏦</span><span data-i18n="nav_aset">Aset</span></button>
+  <button id="n-utang" onclick="go('utang')"><span class="ic">💳</span><span data-i18n="nav_utang">Utang</span></button>
+  <button id="n-sewa" onclick="go('sewa')"><span class="ic">🏷️</span><span data-i18n="nav_sewa">Sewa</span></button>
+  <button id="n-update" onclick="go('update')"><span class="ic">✏️</span><span data-i18n="nav_update">Update</span></button>
+  <button id="n-plan" onclick="go('plan')"><span class="ic">🗺️</span><span data-i18n="nav_plan">Rencana</span></button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -352,8 +356,324 @@ var SYNC_URL = 'https://script.google.com/macros/s/AKfycbwOEzBKhUu7xxZInGlaQ9RHQ
 var DATA = null;
 var TABS = ['home','aset','utang','sewa','update','plan'];
 var CURTAB = 'home';
+// ===== Bahasa: ID / EN / JP (pilihan tersimpan per perangkat) =====
+var LANG = (function(){ try{ return localStorage.getItem('ff-lang') || 'id' }catch(e){ return 'id' } })();
+var LOCALES = { id:'id-ID', en:'en-US', jp:'ja-JP' };
+var MONTHS = {
+  id:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
+  en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  jp:[]
+};
+var I18N = {
+id: {
+  gate_text:'Masukkan kode akses keluarga untuk membuka data.<br>Kode cukup dimasukkan sekali per perangkat.',
+  gate_label:'Kode akses', gate_btn:'Buka Aplikasi',
+  err_wrong_key:'Kode akses salah — coba lagi.',
+  err_conn:'Tidak bisa terhubung — periksa internet lalu coba lagi.',
+  nav_home:'Home', nav_aset:'Aset', nav_utang:'Utang', nav_sewa:'Sewa', nav_update:'Update', nav_plan:'Rencana',
+  hero_data_per:'Data per ', per_month:'/bulan', der_k:'DER (utang vs ekuitas)',
+  hh_kick:'FINANCIAL FREEDOM', hh_title_pre:'🌱 Roadmap ', hh_sub:'Dari return deposito — untuk Tota & keluarga',
+  hh_lbl:'TOTAL ASET LIKUID', hh_k1:'Return deposito bersih / bulan',
+  ha_kick:'ASET KELUARGA', ha_title:'🏦 Total Aset Kami', ha_sub:'Seluruh kekayaan keluarga — tanah, bangunan, deposito, saham & kas',
+  ha_lbl:'TOTAL ASET', ha_k1:'Kekayaan bersih (aset − utang)',
+  hu_kick:'MANAJEMEN UTANG', hu_title:'💳 Utang Keluarga', hu_sub:'Bebas hutang Desember 2031 — jadwalnya jelas, tinggal dijalani',
+  hu_lbl:'TOTAL SISA UTANG', hu_k1:'Pokok sudah dilunasi (10 utang)', hu_next:'Berikutnya: ', hu_allpaid:'Semua terjadwal lunas',
+  hs_kick:'POTENSI SEWA', hs_title:'🏷️ TOTA Cafe & Resto + Kolam', hs_sub:'Jl. Parapat KM 3,3, Pematang Siantar — pinggir jalan lintas wisata Danau Toba',
+  hs_lbl:'HARGA SEWA FIX / TAHUN', hs_k1:'Total 5 tahun — lunas di muka', hs_k2:'Deposit 3 bulan',
+  hp_kick:'RENCANA BESAR', hp_title_mid:'🗺️ Menuju ', hp_sub_a:'Target akhir: deposito ', hp_sub_b:' = return bersih ',
+  hp_lbl:'DEPOSITO SAAT INI', hp_k1_a:'Progress ke ', hp_k2_a:'Milestone deposito ',
+  st_depo:'🏦 Deposito', st_saham:'📈 Saham', st_aset:'🏠 Total Aset', st_ekuitas:'💎 Kekayaan Bersih',
+  g_depo_sub:'{p1} ke {t1} • {p2} ke {t2}<br>Return bersih kini ± {ret}/bln',
+  g_saham_sub:'{p} ke target {t}',
+  g_aset_sub:'Tanah {tanah} • Bangunan {bang}<br>Modal kerja, deposito & saham {lain}',
+  g_ekuitas_sub:'Total aset − sisa utang {utang}<br>DER sehat: <b>{der}</b>',
+  lunas_word:'LUNAS',
+  lunas_note:'Semua utang jangka pendek sudah lunas — pokok total <b>{total}</b>: 6× Mandiri Power Cash, KUR Mandiri {kur}, pinjaman Putri Siahaan & Ortu.',
+  home_debt_h:'🎉 Progress Utang — Kabar Baik', home_land_paid:'Jual/Beli Tanah — terbayar',
+  home_land_note:'Jadwal tanah: Rp100 jt Des 2027–2030 + Rp150 jt Des 2031. Pinjaman Bg. David Rp72 jt — rencana lunas Jan 2027. Rincian lengkap di tab 💳 Utang.',
+  eng_h:'⚙️ Mesin Akumulasi per Tahun', eng_th1:'Sumber', eng_th2:'Per bulan', eng_th3:'Per tahun',
+  eng_r1:'Tabungan dari gaji (bersih Rp35–40 jt − pengeluaran ± Rp22 jt)', eng_r1_m:'Rp13–18 jt', eng_r1_y:'Rp156–216 jt',
+  eng_r2:'Bonus 2× setahun @ Rp50–70 jt (Agu & Des)', eng_r2_y:'Rp100–140 jt',
+  eng_r3:'<b>Total potensi akumulasi</b>', eng_r3_m:'<b>± Rp21,3–29,7 jt</b>', eng_r3_y:'<b>Rp256–356 jt</b>',
+  ms_h:'🏁 Milestone Deposito', ms_r:'skenario tengah, sudah dikurangi hutang',
+  ms1_when:'± Agu 2028', ms1_what:'<b>Rp500 jt</b><br>Return ± Rp2,5 jt/bln',
+  ms2_when:'± Agu 2030', ms2_what:'<b>Rp1 miliar</b><br>Return ± Rp5 jt/bln',
+  ms3_when:'± Okt 2033', ms3_what:'<b>Rp2 miliar</b><br><b>Rp10 jt/bln bersih 🎉</b>',
+  ms_note:'Rentang skenario: Rp1 M antara Nov 2029 – Agu 2031; Rp2 M antara Des 2032 – Des 2034. Bila usaha ikut menyumbang +Rp10 jt/bln dari tahun ke-3: Rp1 M ± Jan 2030, Rp2 M ± Agu 2032.',
+  chart_h:'📊 Riwayat Aset Likuid', chart_empty:'Grafik muncul setelah ada minimal 2 baris riwayat.',
+  chart_legend:'🟢 Total aset likuid &nbsp; 🟡 Deposito',
+  th_month:'Bulan', th_deposito:'Deposito', th_saham:'Saham', th_kas:'Kas', th_total:'Total',
+  th_jenis:'Jenis Utang', th_pokok:'Pokok', th_status:'Status',
+  docs_h:'📄 Dokumen Kami', doc_open:'Buka ›',
+  doc_info_t:'Infografik Roadmap (PDF)', doc_info_d_home:'Ringkasan 1 halaman — versi cetak halaman ini', doc_info_d_short:'Ringkasan 1 halaman',
+  doc_road_t:'Roadmap Keuangan Lengkap (PDF)', doc_road_d_home:'5 halaman: proyeksi, skenario, fase & jadwal hutang',
+  doc_road_d_aset:'Rincian aset & posisi keuangan keluarga', doc_road_d_utang:'Jadwal & strategi pelunasan hutang',
+  doc_road_d_plan:'5 halaman: fase, skenario & pertanyaan diskusi',
+  doc_offer_t:'Penawaran & Estimasi Sewa (PDF)', doc_offer_d:'Brosur 5 halaman untuk calon penyewa + peta lokasi',
+  doc_contract_t:'Rancangan Kontrak Sewa v2 (PDF)', doc_contract_d:'Paket tanah atas + kolam — Rp60 jt/tahun, lunas di muka',
+  doc_pitch_t:'Kata Kunci Pitching (PDF)', doc_pitch_d:'2 halaman huruf besar — bahan bicara ke calon penyewa',
+  doc_tracker_t:'Tracker Keuangan Bulanan', doc_tracker_d:'Google Sheets — sumber data aplikasi ini',
+  aset_total_lbl:'🏠 TOTAL ASET KELUARGA',
+  aset_note:'Tanah, bangunan, modal kerja, deposito, saham & kas — sesuai rincian di Tracker Keuangan Bulanan.',
+  aset_net_h:'💎 Kekayaan Bersih', kv_total_aset:'Total aset', kv_minus_utang:'Dikurangi: sisa utang',
+  kv_net:'<b>Kekayaan bersih (ekuitas)</b>', kv_der:'DER (utang vs ekuitas — sehat bila &lt; 100%)', kv_der_aset:'Utang / total aset',
+  utang_h:'💳 Utang Berjalan', utang_total_pre:'total sisa ', u_sisa_pre:'sisa ',
+  u_paid:'Terbayar {dibayar} dari pokok {pokok} ({pct})', u_david_note:'Rencana pelunasan penuh: Januari 2027',
+  jad_h:'🗓️ Jadwal Pembayaran', jad_r:'bebas hutang Des 2031',
+  jad_note:'Sudah membayar? Tekan <b>Tandai Lunas</b> — status & sisa utang di Tracker langsung diperbarui. Salah tekan? Bisa dibatalkan.',
+  btn_mark:'Tandai Lunas', btn_cancel:'Batalkan', j_sisa:'sisa setelahnya',
+  lunas_h:'✅ Utang Sudah Lunas', lunas_r:'jangka pendek — semua selesai', lunas_badge:'10 / 10 LUNAS 🎉',
+  lunas_total_pre:'Total pokok yang sudah dilunasi:', lunas_total_post:'. Prestasi besar keluarga — fondasi roadmap ini.',
+  confirm_mark:'Tandai LUNAS pembayaran "{utang}" ({jadwal}, {jumlah})?', confirm_unmark:'Batalkan status Lunas untuk "{utang}"?',
+  toast_debt:'Status utang diperbarui',
+  sewa_h:'🤝 Harga Sewa — FIX', sewa_peryear:' / tahun', sewa_flat:'FLAT 5 tahun — tanpa kenaikan',
+  sewa_pkg_k:'Paket', sewa_pkg_v:'Tanah atas 1.100 m² + kolam & tanah bawah 1.200 m² (total 2.300 m²)',
+  sewa_tot_k:'Total 5 tahun', sewa_tot_v:'Rp300 jt — lunas di muka saat serah terima',
+  sewa_dep_k:'Deposit', sewa_dep_v:'Rp15 jt (3 bulan) — dikembalikan di akhir masa bila tidak ada kerusakan',
+  sewa_status_k:'Status', sewa_status_v:'Pitching 23 Nov 2026 — draf kontrak v2',
+  sewa_sim_k:'💡 Simulasi bila lunas diterima & masuk deposito',
+  sim_text:'Deposito naik dari <b>{dari}</b> menjadi <b>{jadi}</b> — progress ke {t1} melonjak ke <b>{pct}</b>, dan target {t500} tinggal {sisa} lagi.',
+  upd_h:'✏️ Update Posisi Bulanan',
+  upd_note:'Isi posisi terbaru — tersimpan langsung ke Tracker Keuangan Bulanan (tab Update Bulanan) dan seluruh aplikasi ikut berubah.',
+  lbl_tanggal:'Tanggal update', lbl_deposito:'Deposito', lbl_saham:'Saham', lbl_kas:'Kas', btn_save_pos:'💾 Simpan Update Posisi',
+  sav_h:'📝 Catatan Tabungan Bulanan',
+  sav_note:'Terpisah dari update posisi — ini <b>catatan saja</b>: mencatat berapa yang ditabung pada bulan tersebut, tanpa mengubah deposito, saham, atau kas.',
+  lbl_tanggal_cat:'Tanggal catatan', lbl_tabungan:'Tabungan bulan ini', btn_save_sav:'📝 Simpan Catatan Tabungan',
+  sav_last:'Catatan terakhir: <b>{bulan}</b> — {jumlah}', sav_none:'Belum ada catatan tabungan yang tersimpan.',
+  toast_pick_date:'Pilih tanggal update dulu', toast_pick_date_note:'Pilih tanggal catatan dulu', toast_fill_saving:'Isi dulu jumlah tabungannya',
+  toast_saved_pre:'✓ Tersimpan: ', toast_sav_saved:'Catatan tabungan tersimpan', toast_updated:'Data diperbarui ✓',
+  toast_load_fail:'Gagal memuat', toast_save_fail:'Gagal menyimpan', toast_conn:'Tidak bisa terhubung ke server data',
+  saving_word:'Menyimpan…', btn_save_word:'Simpan',
+  plan_h:'🗺️ Rencana Besar Kami',
+  plan1_t:'🍽️ TOTA Cafe & Resto — hidupkan lagi',
+  plan1_p:'Di tanah atas pinggir Jalan Lintas Parapat (rating Google Maps 4,7 dari 83 ulasan). Saat ini tutup/terbengkalai — dihidupkan sendiri atau disewakan (lihat tab 🏷️ Sewa).',
+  plan2_t:'🏊 Kolam Renang Tota — aktifkan lagi',
+  plan2_p:'Di tanah bawah, tepat di belakang resto. Non-operasional saat ini; bisa diaktifkan sendiri atau oleh penyewa dengan biaya penyewa (sudah diatur di draf kontrak).',
+  plan3_t:'🐔 Peternakan ayam terpantau digital',
+  plan3_p:'Di lahan kosong 2.500 m² — kandang modern dengan pemantauan digital sebagai usaha ketiga keluarga.',
+  plan4_t:'🏦 Mesin utamanya: deposito',
+  plan4_p:'Tabungan rutin + bonus 2× setahun (Agu & Des @ Rp50–70 jt) + hasil usaha/sewa, dikurangi jadwal hutang — menuju deposito Rp2 M = return bersih Rp10 jt/bulan.',
+  steps_h:'📌 Langkah Terdekat',
+  step1_t:'Des 2026 — Bonus Desember', step1_p:'Bonus Rp50–70 jt masuk; alokasi diputuskan bersama (cadangan pelunasan Bg. David).',
+  step2_t:'Jan 2027 — Lunas Bg. David Rp72 jt', step2_p:'Utang personal terakhir selesai; sisa utang tinggal tanah saja.',
+  step3_t:'2027 — Saham bisa dicairkan', step3_p:'Saham bebas dari kunci — putuskan: pindah ke deposito atau tetap di saham.',
+  step4_t:'Des 2031 — Bebas hutang', step4_p:'Pembayaran tanah terakhir Rp150 jt; setelah itu seluruh tabungan + bonus fokus ke deposito.',
+  foot_src:'Sumber data: Tracker Keuangan Bulanan (Google Sheets) — folder Financial Freedom.',
+  foot_loaded:'Terakhir dimuat:', btn_reload:'↻ Muat ulang', btn_change_key:'Ganti kode akses'
+},
+en: {
+  gate_text:'Enter the family access code to open the data.<br>The code is entered only once per device.',
+  gate_label:'Access code', gate_btn:'Open App',
+  err_wrong_key:'Wrong access code — please try again.',
+  err_conn:'Cannot connect — check your internet and try again.',
+  nav_home:'Home', nav_aset:'Assets', nav_utang:'Debts', nav_sewa:'Rent', nav_update:'Update', nav_plan:'Plans',
+  hero_data_per:'Data as of ', per_month:'/month', der_k:'DER (debt vs equity)',
+  hh_kick:'FINANCIAL FREEDOM', hh_title_pre:'🌱 Roadmap to ', hh_sub:'From deposit returns — for Tota & family',
+  hh_lbl:'TOTAL LIQUID ASSETS', hh_k1:'Net deposit return / month',
+  ha_kick:'FAMILY ASSETS', ha_title:'🏦 Our Total Assets', ha_sub:'All family wealth — land, buildings, deposits, stocks & cash',
+  ha_lbl:'TOTAL ASSETS', ha_k1:'Net worth (assets − debts)',
+  hu_kick:'DEBT MANAGEMENT', hu_title:'💳 Family Debts', hu_sub:'Debt-free by December 2031 — the schedule is clear, just follow it',
+  hu_lbl:'TOTAL DEBT REMAINING', hu_k1:'Principal already repaid (10 debts)', hu_next:'Next: ', hu_allpaid:'All scheduled debts repaid',
+  hs_kick:'RENTAL', hs_title:'🏷️ TOTA Cafe & Resto + Pool', hs_sub:'Jl. Parapat KM 3.3, Pematang Siantar — on the Lake Toba tourist route',
+  hs_lbl:'FIXED RENT / YEAR', hs_k1:'5-year total — paid upfront', hs_k2:'3-month deposit',
+  hp_kick:'THE BIG PLAN', hp_title_mid:'🗺️ Towards ', hp_sub_a:'Final target: deposits of ', hp_sub_b:' = net return of ',
+  hp_lbl:'CURRENT DEPOSITS', hp_k1_a:'Progress to ', hp_k2_a:'Deposit milestone ',
+  st_depo:'🏦 Deposits', st_saham:'📈 Stocks', st_aset:'🏠 Total Assets', st_ekuitas:'💎 Net Worth',
+  g_depo_sub:'{p1} to {t1} • {p2} to {t2}<br>Net return now ± {ret}/mo',
+  g_saham_sub:'{p} to target {t}',
+  g_aset_sub:'Land {tanah} • Buildings {bang}<br>Working capital, deposits & stocks {lain}',
+  g_ekuitas_sub:'Total assets − debt remaining {utang}<br>Healthy DER: <b>{der}</b>',
+  lunas_word:'PAID OFF',
+  lunas_note:'All short-term debts are paid off — total principal <b>{total}</b>: 6× Mandiri Power Cash, KUR Mandiri {kur}, loans from Putri Siahaan & Parents.',
+  home_debt_h:'🎉 Debt Progress — Good News', home_land_paid:'Land Purchase — paid',
+  home_land_note:'Land schedule: Rp100 m every Dec 2027–2030 + Rp150 m in Dec 2031. Bg. David loan Rp72 m — planned payoff Jan 2027. Full details in the 💳 Debts tab.',
+  eng_h:'⚙️ Accumulation Engine per Year', eng_th1:'Source', eng_th2:'Per month', eng_th3:'Per year',
+  eng_r1:'Savings from salary (net Rp35–40 m − expenses ± Rp22 m)', eng_r1_m:'Rp 13–18 m', eng_r1_y:'Rp 156–216 m',
+  eng_r2:'Bonus 2× a year @ Rp50–70 m (Aug & Dec)', eng_r2_y:'Rp 100–140 m',
+  eng_r3:'<b>Total accumulation potential</b>', eng_r3_m:'<b>± Rp 21.3–29.7 m</b>', eng_r3_y:'<b>Rp 256–356 m</b>',
+  ms_h:'🏁 Deposit Milestones', ms_r:'middle scenario, net of debts',
+  ms1_when:'± Aug 2028', ms1_what:'<b>Rp500 m</b><br>Return ± Rp2.5 m/mo',
+  ms2_when:'± Aug 2030', ms2_what:'<b>Rp1 bn</b><br>Return ± Rp5 m/mo',
+  ms3_when:'± Oct 2033', ms3_what:'<b>Rp2 bn</b><br><b>Rp10 m/mo net 🎉</b>',
+  ms_note:'Scenario range: Rp1 bn between Nov 2029 – Aug 2031; Rp2 bn between Dec 2032 – Dec 2034. If the businesses add +Rp10 m/mo from year 3: Rp1 bn ± Jan 2030, Rp2 bn ± Aug 2032.',
+  chart_h:'📊 Liquid Assets History', chart_empty:'The chart appears once there are at least 2 history rows.',
+  chart_legend:'🟢 Total liquid assets &nbsp; 🟡 Deposits',
+  th_month:'Month', th_deposito:'Deposits', th_saham:'Stocks', th_kas:'Cash', th_total:'Total',
+  th_jenis:'Debt Type', th_pokok:'Principal', th_status:'Status',
+  docs_h:'📄 Our Documents', doc_open:'Open ›',
+  doc_info_t:'Roadmap Infographic (PDF)', doc_info_d_home:'1-page summary — printable version of this page', doc_info_d_short:'1-page summary',
+  doc_road_t:'Complete Financial Roadmap (PDF)', doc_road_d_home:'5 pages: projections, scenarios, phases & debt schedule',
+  doc_road_d_aset:'Asset details & family financial position', doc_road_d_utang:'Debt payoff schedule & strategy',
+  doc_road_d_plan:'5 pages: phases, scenarios & discussion questions',
+  doc_offer_t:'Rental Offer & Estimates (PDF)', doc_offer_d:'5-page brochure for prospective tenants + location map',
+  doc_contract_t:'Draft Rental Contract v2 (PDF)', doc_contract_d:'Upper land + pool package — Rp60 m/year, paid upfront',
+  doc_pitch_t:'Pitching Keywords (PDF)', doc_pitch_d:'2 pages, large print — talking points for prospective tenants',
+  doc_tracker_t:'Monthly Finance Tracker', doc_tracker_d:"Google Sheets — this app's data source",
+  aset_total_lbl:'🏠 TOTAL FAMILY ASSETS',
+  aset_note:'Land, buildings, working capital, deposits, stocks & cash — per the Monthly Finance Tracker.',
+  aset_net_h:'💎 Net Worth', kv_total_aset:'Total assets', kv_minus_utang:'Less: debt remaining',
+  kv_net:'<b>Net worth (equity)</b>', kv_der:'DER (debt vs equity — healthy if &lt; 100%)', kv_der_aset:'Debt / total assets',
+  utang_h:'💳 Current Debts', utang_total_pre:'total remaining ', u_sisa_pre:'remaining ',
+  u_paid:'Paid {dibayar} of principal {pokok} ({pct})', u_david_note:'Planned full payoff: January 2027',
+  jad_h:'🗓️ Payment Schedule', jad_r:'debt-free Dec 2031',
+  jad_note:'Already paid? Tap <b>Mark Paid</b> — the status & remaining debt in the Tracker update immediately. Tapped by mistake? You can undo it.',
+  btn_mark:'Mark Paid', btn_cancel:'Undo', j_sisa:'remaining after',
+  lunas_h:'✅ Paid-Off Debts', lunas_r:'short-term — all done', lunas_badge:'10 / 10 PAID OFF 🎉',
+  lunas_total_pre:'Total principal already repaid:', lunas_total_post:'. A big family achievement — the foundation of this roadmap.',
+  confirm_mark:'Mark the payment "{utang}" ({jadwal}, {jumlah}) as PAID OFF?', confirm_unmark:'Undo the paid-off status for "{utang}"?',
+  toast_debt:'Debt status updated',
+  sewa_h:'🤝 Rent Price — FIXED', sewa_peryear:' / year', sewa_flat:'FLAT for 5 years — no increases',
+  sewa_pkg_k:'Package', sewa_pkg_v:'Upper land 1,100 m² + pool & lower land 1,200 m² (total 2,300 m²)',
+  sewa_tot_k:'5-year total', sewa_tot_v:'Rp300 m — paid upfront at handover',
+  sewa_dep_k:'Deposit', sewa_dep_v:'Rp15 m (3 months) — refunded at the end of the term if there is no damage',
+  sewa_status_k:'Status', sewa_status_v:'Pitched 23 Nov 2026 — draft contract v2',
+  sewa_sim_k:'💡 Simulation if the upfront payment lands in deposits',
+  sim_text:'Deposits rise from <b>{dari}</b> to <b>{jadi}</b> — progress to {t1} jumps to <b>{pct}</b>, and the {t500} target is only {sisa} away.',
+  upd_h:'✏️ Monthly Position Update',
+  upd_note:'Enter the latest position — saved directly to the Monthly Finance Tracker (Update Bulanan sheet) and the whole app updates.',
+  lbl_tanggal:'Update date', lbl_deposito:'Deposits', lbl_saham:'Stocks', lbl_kas:'Cash', btn_save_pos:'💾 Save Position Update',
+  sav_h:'📝 Monthly Savings Note',
+  sav_note:'Separate from the position update — this is a <b>note only</b>: it records how much was saved that month, without changing deposits, stocks, or cash.',
+  lbl_tanggal_cat:'Note date', lbl_tabungan:"This month's savings", btn_save_sav:'📝 Save Savings Note',
+  sav_last:'Last note: <b>{bulan}</b> — {jumlah}', sav_none:'No savings note saved yet.',
+  toast_pick_date:'Pick the update date first', toast_pick_date_note:'Pick the note date first', toast_fill_saving:'Enter the savings amount first',
+  toast_saved_pre:'✓ Saved: ', toast_sav_saved:'Savings note saved', toast_updated:'Data refreshed ✓',
+  toast_load_fail:'Failed to load', toast_save_fail:'Failed to save', toast_conn:'Cannot reach the data server',
+  saving_word:'Saving…', btn_save_word:'Save',
+  plan_h:'🗺️ Our Big Plans',
+  plan1_t:'🍽️ TOTA Cafe & Resto — revive it',
+  plan1_p:'On the upper land by the Parapat highway (Google Maps rating 4.7 from 83 reviews). Currently closed/neglected — revive it ourselves or rent it out (see the 🏷️ Rent tab).',
+  plan2_t:'🏊 Tota Swimming Pool — reactivate it',
+  plan2_p:"On the lower land, right behind the restaurant. Currently non-operational; can be reactivated by us or by the tenant at the tenant's cost (already set in the draft contract).",
+  plan3_t:'🐔 Digitally-monitored chicken farm',
+  plan3_p:"On the 2,500 m² of empty land — a modern coop with digital monitoring as the family's third business.",
+  plan4_t:'🏦 The main engine: deposits',
+  plan4_p:'Regular savings + bonuses 2× a year (Aug & Dec @ Rp50–70 m) + business/rental income, minus the debt schedule — towards deposits of Rp2 bn = net return Rp10 m/month.',
+  steps_h:'📌 Next Steps',
+  step1_t:'Dec 2026 — December Bonus', step1_p:'The Rp50–70 m bonus arrives; allocation decided together (reserve for the Bg. David payoff).',
+  step2_t:'Jan 2027 — Bg. David Rp72 m paid off', step2_p:'The last personal loan is done; only the land debt remains.',
+  step3_t:'2027 — Stocks can be unlocked', step3_p:'The stocks are free from lock-up — decide: move to deposits or stay in stocks.',
+  step4_t:'Dec 2031 — Debt-free', step4_p:'The final land payment of Rp150 m; after that, all savings + bonuses focus on deposits.',
+  foot_src:'Data source: Monthly Finance Tracker (Google Sheets) — Financial Freedom folder.',
+  foot_loaded:'Last loaded:', btn_reload:'↻ Reload', btn_change_key:'Change access code'
+},
+jp: {
+  gate_text:'家族アクセスコードを入力してデータを開きます。<br>コードの入力は端末ごとに1回だけです。',
+  gate_label:'アクセスコード', gate_btn:'アプリを開く',
+  err_wrong_key:'アクセスコードが違います — もう一度お試しください。',
+  err_conn:'接続できません — インターネットを確認してもう一度お試しください。',
+  nav_home:'ホーム', nav_aset:'資産', nav_utang:'負債', nav_sewa:'賃貸', nav_update:'更新', nav_plan:'計画',
+  hero_data_per:'データ時点：', per_month:'/月', der_k:'DER（負債対資本）',
+  hh_kick:'FINANCIAL FREEDOM', hh_title_pre:'🌱 ロードマップ ', hh_sub:'定期預金のリターンから — Totaと家族のために',
+  hh_lbl:'流動資産合計', hh_k1:'定期預金の純リターン / 月',
+  ha_kick:'家族の資産', ha_title:'🏦 総資産', ha_sub:'家族の全資産 — 土地、建物、定期預金、株式、現金',
+  ha_lbl:'総資産', ha_k1:'純資産（資産 − 負債）',
+  hu_kick:'負債管理', hu_title:'💳 家族の負債', hu_sub:'2031年12月に完済 — スケジュールは明確、あとは実行するだけ',
+  hu_lbl:'負債残高合計', hu_k1:'返済済みの元本（10件）', hu_next:'次回：', hu_allpaid:'予定分はすべて返済済み',
+  hs_kick:'賃貸', hs_title:'🏷️ TOTA Cafe & Resto + プール', hs_sub:'Jl. Parapat KM 3.3、Pematang Siantar — トバ湖観光ルート沿い',
+  hs_lbl:'固定賃料 / 年', hs_k1:'5年分合計 — 一括前払い', hs_k2:'保証金3か月分',
+  hp_kick:'大きな計画', hp_title_mid:'🗺️ 目標 ', hp_sub_a:'最終目標：定期預金 ', hp_sub_b:' ＝ 純リターン ',
+  hp_lbl:'現在の定期預金', hp_k1_a:'進捗：', hp_k2_a:'定期預金のマイルストーン ',
+  st_depo:'🏦 定期預金', st_saham:'📈 株式', st_aset:'🏠 総資産', st_ekuitas:'💎 純資産',
+  g_depo_sub:'{t1}まで {p1} • {t2}まで {p2}<br>現在の純リターン ± {ret}/月',
+  g_saham_sub:'目標{t}まで {p}',
+  g_aset_sub:'土地 {tanah} • 建物 {bang}<br>運転資金・定期預金・株式 {lain}',
+  g_ekuitas_sub:'総資産 − 負債残高 {utang}<br>健全なDER：<b>{der}</b>',
+  lunas_word:'完済',
+  lunas_note:'短期の負債はすべて完済 — 元本合計 <b>{total}</b>：Mandiri Power Cash 6件、KUR Mandiri {kur}、Putri Siahaanと両親からの借入。',
+  home_debt_h:'🎉 負債の進捗 — 朗報', home_land_paid:'土地購入 — 返済済み',
+  home_land_note:'土地の返済予定：2027〜2030年の毎年12月にRp 1億＋2031年12月にRp 1.5億。Bg. Davidからの借入Rp 7,200万は2027年1月に完済予定。詳細は💳負債タブへ。',
+  eng_h:'⚙️ 年間の蓄積エンジン', eng_th1:'収入源', eng_th2:'月あたり', eng_th3:'年あたり',
+  eng_r1:'給与からの貯蓄（手取りRp 3,500–4,000万 − 支出 ± Rp 2,200万）', eng_r1_m:'Rp 1,300–1,800万', eng_r1_y:'Rp 1.56–2.16億',
+  eng_r2:'ボーナス年2回 @ Rp 5,000–7,000万（8月・12月）', eng_r2_y:'Rp 1–1.4億',
+  eng_r3:'<b>蓄積ポテンシャル合計</b>', eng_r3_m:'<b>± Rp 2,130–2,970万</b>', eng_r3_y:'<b>Rp 2.56–3.56億</b>',
+  ms_h:'🏁 定期預金のマイルストーン', ms_r:'中間シナリオ、負債差引後',
+  ms1_when:'2028年8月頃', ms1_what:'<b>Rp 5億</b><br>リターン ± Rp 250万/月',
+  ms2_when:'2030年8月頃', ms2_what:'<b>Rp 10億</b><br>リターン ± Rp 500万/月',
+  ms3_when:'2033年10月頃', ms3_what:'<b>Rp 20億</b><br><b>純 Rp 1,000万/月 🎉</b>',
+  ms_note:'シナリオの範囲：Rp 10億は2029年11月〜2031年8月、Rp 20億は2032年12月〜2034年12月。事業が3年目から月Rp 1,000万を加えれば：Rp 10億は2030年1月頃、Rp 20億は2032年8月頃。',
+  chart_h:'📊 流動資産の推移', chart_empty:'履歴が2行以上になるとグラフが表示されます。',
+  chart_legend:'🟢 流動資産合計 &nbsp; 🟡 定期預金',
+  th_month:'月', th_deposito:'定期預金', th_saham:'株式', th_kas:'現金', th_total:'合計',
+  th_jenis:'負債の種類', th_pokok:'元本', th_status:'ステータス',
+  docs_h:'📄 私たちのドキュメント', doc_open:'開く ›',
+  doc_info_t:'ロードマップ インフォグラフィック (PDF)', doc_info_d_home:'1ページ要約 — このページの印刷版', doc_info_d_short:'1ページ要約',
+  doc_road_t:'完全版 財務ロードマップ (PDF)', doc_road_d_home:'5ページ：予測、シナリオ、フェーズ、返済予定',
+  doc_road_d_aset:'資産の詳細と家族の財務状況', doc_road_d_utang:'返済スケジュールと戦略',
+  doc_road_d_plan:'5ページ：フェーズ、シナリオ、話し合いの質問',
+  doc_offer_t:'賃貸オファー＆見積もり (PDF)', doc_offer_d:'入居希望者向け5ページパンフレット＋地図',
+  doc_contract_t:'賃貸契約書ドラフト v2 (PDF)', doc_contract_d:'上の土地＋プールパッケージ — Rp 6,000万/年、一括前払い',
+  doc_pitch_t:'ピッチ用キーワード (PDF)', doc_pitch_d:'2ページ大きな文字 — 入居希望者への説明資料',
+  doc_tracker_t:'月次財務トラッカー', doc_tracker_d:'Google Sheets — このアプリのデータ元',
+  aset_total_lbl:'🏠 家族の総資産',
+  aset_note:'土地、建物、運転資金、定期預金、株式、現金 — 月次財務トラッカーの内訳どおり。',
+  aset_net_h:'💎 純資産', kv_total_aset:'総資産', kv_minus_utang:'差引：負債残高',
+  kv_net:'<b>純資産（資本）</b>', kv_der:'DER（負債対資本 — 100%未満が健全）', kv_der_aset:'負債 / 総資産',
+  utang_h:'💳 現在の負債', utang_total_pre:'残高合計 ', u_sisa_pre:'残高 ',
+  u_paid:'元本{pokok}のうち{dibayar}を返済済み（{pct}）', u_david_note:'2027年1月に全額返済予定',
+  jad_h:'🗓️ 返済スケジュール', jad_r:'2031年12月に完済',
+  jad_note:'支払い済みですか？<b>完済にする</b>を押すと、トラッカーのステータスと残高がすぐ更新されます。間違えて押しても取り消せます。',
+  btn_mark:'完済にする', btn_cancel:'取り消す', j_sisa:'返済後の残高',
+  lunas_h:'✅ 完済した負債', lunas_r:'短期 — すべて完了', lunas_badge:'10 / 10 完済 🎉',
+  lunas_total_pre:'返済済みの元本合計：', lunas_total_post:'。家族の大きな成果 — このロードマップの土台です。',
+  confirm_mark:'「{utang}」（{jadwal}、{jumlah}）を完済にしますか？', confirm_unmark:'「{utang}」の完済ステータスを取り消しますか？',
+  toast_debt:'負債ステータスを更新しました',
+  sewa_h:'🤝 賃料 — 固定', sewa_peryear:' / 年', sewa_flat:'5年間固定 — 値上げなし',
+  sewa_pkg_k:'パッケージ', sewa_pkg_v:'上の土地 1,100 m² ＋ プール＆下の土地 1,200 m²（合計 2,300 m²）',
+  sewa_tot_k:'5年分合計', sewa_tot_v:'Rp 3億 — 引渡し時に一括前払い',
+  sewa_dep_k:'保証金', sewa_dep_v:'Rp 1,500万（3か月分）— 損傷がなければ期間終了時に返金',
+  sewa_status_k:'ステータス', sewa_status_v:'2026年11月23日に提案 — 契約ドラフト v2',
+  sewa_sim_k:'💡 一括前払いが定期預金に入った場合のシミュレーション',
+  sim_text:'定期預金は <b>{dari}</b> から <b>{jadi}</b> に増え、{t1}への進捗は <b>{pct}</b> に跳ね上がり、{t500}の目標まであと {sisa} です。',
+  upd_h:'✏️ 月次ポジション更新',
+  upd_note:'最新のポジションを入力 — 月次財務トラッカー（Update Bulananシート）に直接保存され、アプリ全体に反映されます。',
+  lbl_tanggal:'更新日', lbl_deposito:'定期預金', lbl_saham:'株式', lbl_kas:'現金', btn_save_pos:'💾 ポジションを保存',
+  sav_h:'📝 月次貯蓄メモ',
+  sav_note:'ポジション更新とは別で、これは<b>メモのみ</b>です：その月にいくら貯蓄したかを記録するだけで、定期預金・株式・現金は変わりません。',
+  lbl_tanggal_cat:'メモの日付', lbl_tabungan:'今月の貯蓄', btn_save_sav:'📝 貯蓄メモを保存',
+  sav_last:'最後のメモ：<b>{bulan}</b> — {jumlah}', sav_none:'保存された貯蓄メモはまだありません。',
+  toast_pick_date:'先に更新日を選んでください', toast_pick_date_note:'先にメモの日付を選んでください', toast_fill_saving:'先に貯蓄額を入力してください',
+  toast_saved_pre:'✓ 保存しました：', toast_sav_saved:'貯蓄メモを保存しました', toast_updated:'データを更新しました ✓',
+  toast_load_fail:'読み込みに失敗しました', toast_save_fail:'保存に失敗しました', toast_conn:'データサーバーに接続できません',
+  saving_word:'保存中…', btn_save_word:'保存',
+  plan_h:'🗺️ 私たちの大きな計画',
+  plan1_t:'🍽️ TOTA Cafe & Resto — 再開する',
+  plan1_p:'Parapat街道沿いの上の土地（Googleマップ評価4.7、レビュー83件）。現在は閉店・放置状態 — 自分たちで再開するか、賃貸に出す（🏷️賃貸タブ参照）。',
+  plan2_t:'🏊 Totaプール — 再開する',
+  plan2_p:'下の土地、レストランの真裏。現在は営業停止中；自分たちで再開するか、入居者が費用負担で再開できる（契約ドラフトに明記済み）。',
+  plan3_t:'🐔 デジタル監視の養鶏場',
+  plan3_p:'2,500 m²の空き地に — デジタル監視付きの近代的な鶏舎を、家族の3つ目の事業として。',
+  plan4_t:'🏦 主なエンジン：定期預金',
+  plan4_p:'定期的な貯蓄＋年2回のボーナス（8月・12月 @ Rp 5,000–7,000万）＋事業・賃貸収入から返済分を差し引き — 定期預金Rp 20億＝純リターンRp 1,000万/月を目指す。',
+  steps_h:'📌 直近のステップ',
+  step1_t:'2026年12月 — 12月のボーナス', step1_p:'Rp 5,000–7,000万のボーナスが入る；配分は夫婦で決定（Bg. David返済の原資）。',
+  step2_t:'2027年1月 — Bg. David Rp 7,200万を完済', step2_p:'最後の個人借入が終了；残るは土地の負債のみ。',
+  step3_t:'2027年 — 株式が売却可能に', step3_p:'株式のロックが解除 — 定期預金へ移すか、株式のままにするか決定。',
+  step4_t:'2031年12月 — 完済', step4_p:'土地の最終支払いRp 1.5億；その後は貯蓄とボーナスのすべてを定期預金へ。',
+  foot_src:'データ元：月次財務トラッカー（Google Sheets）— Financial Freedomフォルダ。',
+  foot_loaded:'最終読み込み：', btn_reload:'↻ 再読み込み', btn_change_key:'アクセスコードを変更'
+}
+};
+function t(k){ return (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : (I18N.id[k] != null ? I18N.id[k] : k); }
+function tr(k, o){ var s = t(k); if (o) for (var x in o) s = s.split('{'+x+'}').join(o[x]); return s; }
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (I18N[LANG][k] != null) el.innerHTML = I18N[LANG][k];
+  });
+  document.querySelectorAll('#langBar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-lang') === LANG);
+  });
+  document.documentElement.lang = (LANG === 'jp' ? 'ja' : LANG);
+}
+function setLang(l){
+  LANG = l;
+  try{ localStorage.setItem('ff-lang', l) }catch(e){}
+  applyI18n();
+  if (DATA) render();
+}
 
-function derTxt(d){ return (d*100).toLocaleString('id-ID',{maximumFractionDigits:2}) + '%'; }
+function derTxt(d){ return (d*100).toLocaleString(LOCALES[LANG],{maximumFractionDigits:2}) + '%'; }
 
 function renderHero(tab){
   if(!DATA || !DATA.ok) return;
@@ -363,39 +683,39 @@ function renderHero(tab){
       big = document.getElementById('hTotal'), v1 = document.getElementById('hReturn'),
       k1 = document.getElementById('hReturnK'), v2 = document.getElementById('hDer'),
       k2 = document.getElementById('hDerK');
-  document.getElementById('hUpdated').textContent = 'Data per ' + (DATA.riwayat.length ? bulanLabel(DATA.riwayat[DATA.riwayat.length-1].tanggal) : '—');
+  document.getElementById('hUpdated').textContent = t('hero_data_per') + (DATA.riwayat.length ? bulanLabel(DATA.riwayat[DATA.riwayat.length-1].tanggal) : '—');
   if (tab === 'aset') {
-    kick.textContent = 'ASET KELUARGA'; title.textContent = '🏦 Total Aset Kami';
-    sub.textContent = 'Seluruh kekayaan keluarga — tanah, bangunan, deposito, saham & kas';
-    lbl.textContent = 'TOTAL ASET'; big.textContent = fmt(p.totalAset);
-    v1.textContent = fmtJt(p.ekuitas); k1.textContent = 'Kekayaan bersih (aset − utang)';
-    v2.textContent = derTxt(p.der); k2.textContent = 'DER (utang vs ekuitas)';
+    kick.textContent = t('ha_kick'); title.textContent = t('ha_title');
+    sub.textContent = t('ha_sub');
+    lbl.textContent = t('ha_lbl'); big.textContent = fmt(p.totalAset);
+    v1.textContent = fmtJt(p.ekuitas); k1.textContent = t('ha_k1');
+    v2.textContent = derTxt(p.der); k2.textContent = t('der_k');
   } else if (tab === 'utang') {
     var next = null;
     (DATA.jadwal||[]).forEach(function(j){ if (!next && String(j.status||'').toLowerCase().indexOf('lunas') < 0) next = j; });
-    kick.textContent = 'MANAJEMEN UTANG'; title.textContent = '💳 Utang Keluarga';
-    sub.textContent = 'Bebas hutang Desember 2031 — jadwalnya jelas, tinggal dijalani';
-    lbl.textContent = 'TOTAL SISA UTANG'; big.textContent = fmt(p.sisaUtang);
-    v1.textContent = fmtJt(DATA.totalLunas || 0); k1.textContent = 'Pokok sudah dilunasi (10 utang)';
-    v2.textContent = next ? fmtJt(next.jumlah) : '—'; k2.textContent = next ? ('Berikutnya: ' + next.utang + ' — ' + next.jadwal) : 'Semua terjadwal lunas';
+    kick.textContent = t('hu_kick'); title.textContent = t('hu_title');
+    sub.textContent = t('hu_sub');
+    lbl.textContent = t('hu_lbl'); big.textContent = fmt(p.sisaUtang);
+    v1.textContent = fmtJt(DATA.totalLunas || 0); k1.textContent = t('hu_k1');
+    v2.textContent = next ? fmtJt(next.jumlah) : '—'; k2.textContent = next ? (t('hu_next') + next.utang + ' — ' + next.jadwal) : t('hu_allpaid');
   } else if (tab === 'sewa') {
-    kick.textContent = 'POTENSI SEWA'; title.textContent = '🏷️ TOTA Cafe & Resto + Kolam';
-    sub.textContent = 'Jl. Parapat KM 3,3, Pematang Siantar — pinggir jalan lintas wisata Danau Toba';
-    lbl.textContent = 'HARGA SEWA FIX / TAHUN'; big.textContent = 'Rp60 jt';
-    v1.textContent = 'Rp300 jt'; k1.textContent = 'Total 5 tahun — lunas di muka';
-    v2.textContent = 'Rp15 jt'; k2.textContent = 'Deposit 3 bulan';
+    kick.textContent = t('hs_kick'); title.textContent = t('hs_title');
+    sub.textContent = t('hs_sub');
+    lbl.textContent = t('hs_lbl'); big.textContent = fmtJt(60e6);
+    v1.textContent = fmtJt(300e6); k1.textContent = t('hs_k1');
+    v2.textContent = fmtJt(15e6); k2.textContent = t('hs_k2');
   } else if (tab === 'plan') {
-    kick.textContent = 'RENCANA BESAR'; title.textContent = '🗺️ Menuju Rp10 jt/bulan';
-    sub.textContent = 'Target akhir: deposito Rp2 miliar = return bersih Rp10 jt/bulan';
-    lbl.textContent = 'DEPOSITO SAAT INI'; big.textContent = fmt(p.deposito);
-    v1.textContent = pctTxt(p.deposito, 2e9); k1.textContent = 'Progress ke Rp2 M';
-    v2.textContent = '± Agu 2028'; k2.textContent = 'Milestone deposito Rp500 jt';
+    kick.textContent = t('hp_kick'); title.textContent = t('hp_title_mid') + fmtJt(10e6) + t('per_month');
+    sub.textContent = t('hp_sub_a') + fmtJt(2e9) + t('hp_sub_b') + fmtJt(10e6) + t('per_month');
+    lbl.textContent = t('hp_lbl'); big.textContent = fmt(p.deposito);
+    v1.textContent = pctTxt(p.deposito, 2e9); k1.textContent = t('hp_k1_a') + fmtJt(2e9);
+    v2.textContent = '± ' + bulanLabel('2028-08-15'); k2.textContent = t('hp_k2_a') + fmtJt(500e6);
   } else { // home & update: header tetap
-    kick.textContent = 'FINANCIAL FREEDOM'; title.textContent = '🌱 Roadmap Rp10 jt/bulan';
-    sub.textContent = 'Dari return deposito — untuk Tota & keluarga';
-    lbl.textContent = 'TOTAL ASET LIKUID'; big.textContent = fmt(p.totalLikuid);
-    v1.textContent = fmt(p.returnBulan); k1.textContent = 'Return deposito bersih / bulan';
-    v2.textContent = derTxt(p.der); k2.textContent = 'DER (utang vs ekuitas)';
+    kick.textContent = t('hh_kick'); title.textContent = t('hh_title_pre') + fmtJt(10e6) + t('per_month');
+    sub.textContent = t('hh_sub');
+    lbl.textContent = t('hh_lbl'); big.textContent = fmt(p.totalLikuid);
+    v1.textContent = fmt(p.returnBulan); k1.textContent = t('hh_k1');
+    v2.textContent = derTxt(p.der); k2.textContent = t('der_k');
   }
 }
 
@@ -409,15 +729,25 @@ function saveKey(){
 }
 function resetKey(){ try{ localStorage.removeItem('ff-key') }catch(e){} location.reload(); }
 
-function fmt(n){ return 'Rp ' + Math.round(Number(n)||0).toLocaleString('id-ID'); }
+function fmt(n){ return 'Rp ' + Math.round(Number(n)||0).toLocaleString(LOCALES[LANG]); }
 function fmtJt(n){
   n = Number(n)||0;
+  if (LANG === 'jp') {
+    if (Math.abs(n) >= 1e8) return 'Rp ' + (n/1e8).toLocaleString('ja-JP',{maximumFractionDigits:2}) + '億';
+    if (Math.abs(n) >= 1e4) return 'Rp ' + (n/1e4).toLocaleString('ja-JP',{maximumFractionDigits:1}) + '万';
+    return fmt(n);
+  }
+  if (LANG === 'en') {
+    if (Math.abs(n) >= 1e9) return 'Rp ' + (n/1e9).toLocaleString('en-US',{maximumFractionDigits:2}) + ' bn';
+    if (Math.abs(n) >= 1e6) return 'Rp ' + (n/1e6).toLocaleString('en-US',{maximumFractionDigits:1}) + ' m';
+    return fmt(n);
+  }
   if (Math.abs(n) >= 1e9) return 'Rp ' + (n/1e9).toLocaleString('id-ID',{maximumFractionDigits:2}) + ' M';
   if (Math.abs(n) >= 1e6) return 'Rp ' + (n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1}) + ' jt';
   return fmt(n);
 }
 function pct(a,b){ return b ? Math.min(100, a/b*100) : 0; }
-function pctTxt(a,b){ return pct(a,b).toFixed(1).replace('.',',') + '%'; }
+function pctTxt(a,b){ var s = pct(a,b).toFixed(1); return (LANG==='id' ? s.replace('.',',') : s) + '%'; }
 function toast(msg){
   var t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
@@ -425,15 +755,15 @@ function toast(msg){
 }
 function pill(st){
   var s = String(st||'').toLowerCase();
-  if (s.indexOf('lunas')>=0) return '<span class="pill lunas">LUNAS</span>';
+  if (s.indexOf('lunas')>=0) return '<span class="pill lunas">' + t('lunas_word') + '</span>';
   if (s.indexOf('terjadwal')>=0) return '<span class="pill jadwal">'+st+'</span>';
   return '<span class="pill rencana">'+st+'</span>';
 }
 function bulanLabel(tgl){
   var m = String(tgl||'').match(/^(\d{4})-(\d{2})/);
   if(!m) return tgl;
-  var B = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  return B[+m[2]-1] + ' ' + m[1];
+  if (LANG === 'jp') return m[1] + '年' + (+m[2]) + '月';
+  return MONTHS[LANG][+m[2]-1] + ' ' + m[1];
 }
 function findAset(kata){
   var a = DATA.asetRincian || [];
@@ -450,20 +780,20 @@ function render(){
   // --- GAMBARAN (mirror infografik) ---
   document.getElementById('gDepo').textContent = fmtJt(p.deposito);
   document.getElementById('gDepoBar').style.width = pct(p.deposito,1e9) + '%';
-  document.getElementById('gDepoSub').innerHTML = pctTxt(p.deposito,1e9) + ' ke Rp1 M • ' + pctTxt(p.deposito,2e9) + ' ke Rp2 M<br>Return bersih kini ± ' + fmtJt(p.returnBulan) + '/bln';
+  document.getElementById('gDepoSub').innerHTML = tr('g_depo_sub', {p1:pctTxt(p.deposito,1e9), t1:fmtJt(1e9), p2:pctTxt(p.deposito,2e9), t2:fmtJt(2e9), ret:fmtJt(p.returnBulan)});
   document.getElementById('gSaham').textContent = fmtJt(p.saham);
   document.getElementById('gSahamBar').style.width = pct(p.saham,250e6) + '%';
-  document.getElementById('gSahamSub').textContent = pctTxt(p.saham,250e6) + ' ke target Rp250 jt';
+  document.getElementById('gSahamSub').textContent = tr('g_saham_sub', {p:pctTxt(p.saham,250e6), t:fmtJt(250e6)});
   var tAtas = findAset('tanah atas'), tBawah = findAset('tanah bawah'), bang = findAset('bangunan'), modal = findAset('modal kerja');
   var tanahTot = (tAtas?tAtas.nilai:0) + (tBawah?tBawah.nilai:0);
   var lainTot = (modal?modal.nilai:0) + p.deposito + p.saham;
   document.getElementById('gAset').textContent = fmtJt(p.totalAset);
-  document.getElementById('gAsetSub').innerHTML = 'Tanah ' + fmtJt(tanahTot) + ' • Bangunan ' + fmtJt(bang?bang.nilai:0) + '<br>Modal kerja, deposito & saham ' + fmtJt(lainTot);
+  document.getElementById('gAsetSub').innerHTML = tr('g_aset_sub', {tanah:fmtJt(tanahTot), bang:fmtJt(bang?bang.nilai:0), lain:fmtJt(lainTot)});
   document.getElementById('gEkuitas').textContent = fmtJt(p.ekuitas);
-  document.getElementById('gEkuitasSub').innerHTML = 'Total aset − sisa utang ' + fmtJt(p.sisaUtang) + '<br>DER sehat: <b>' + (p.der*100).toLocaleString('id-ID',{maximumFractionDigits:2}) + '%</b>';
+  document.getElementById('gEkuitasSub').innerHTML = tr('g_ekuitas_sub', {utang:fmtJt(p.sisaUtang), der:(p.der*100).toLocaleString(LOCALES[LANG],{maximumFractionDigits:2}) + '%'});
   var jumlahLunas = (DATA.utangLunas || []).length;
-  document.getElementById('gLunasBadge').textContent = jumlahLunas + ' / ' + jumlahLunas + ' LUNAS';
-  document.getElementById('gLunasNote').innerHTML = 'Semua utang jangka pendek sudah lunas — pokok total <b>' + fmt(DATA.totalLunas || 0) + '</b>: 6× Mandiri Power Cash, KUR Mandiri Rp215 jt, pinjaman Putri Siahaan & Ortu.';
+  document.getElementById('gLunasBadge').textContent = jumlahLunas + ' / ' + jumlahLunas + ' ' + t('lunas_word');
+  document.getElementById('gLunasNote').innerHTML = tr('lunas_note', {total:fmt(DATA.totalLunas || 0), kur:fmtJt(215e6)});
   var land = null, david = null;
   (DATA.utangBerjalan||[]).forEach(function(u){ if (u.jenis.toLowerCase().indexOf('tanah')>=0) land = u; else david = u; });
   if (land && land.pokok > 0) {
@@ -481,29 +811,30 @@ function render(){
   document.getElementById('aDerAset').textContent = pctTxt(p.sisaUtang, p.totalAset);
 
   // --- UTANG ---
-  document.getElementById('uSisaTotal').textContent = 'total sisa ' + fmtJt(p.sisaUtang);
+  document.getElementById('uSisaTotal').textContent = t('utang_total_pre') + fmtJt(p.sisaUtang);
   document.getElementById('uList').innerHTML = (DATA.utangBerjalan||[]).map(function(u){
     var bar = '';
-    if (u.pokok > 0) bar = '<div class="bar amber"><i style="width:' + pct(u.dibayar,u.pokok) + '%"></i></div><div class="note">Terbayar ' + fmtJt(u.dibayar) + ' dari pokok ' + fmtJt(u.pokok) + ' (' + pctTxt(u.dibayar,u.pokok) + ')</div>';
-    else bar = '<div class="note" style="margin-top:4px">Rencana pelunasan penuh: Januari 2027</div>';
-    return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="kv" style="border:none;padding:0"><span class="k" style="color:var(--ink);font-weight:600">' + u.jenis + '</span><span class="v">sisa ' + fmtJt(u.sisa) + '</span></div>' + bar + '</div>';
+    if (u.pokok > 0) bar = '<div class="bar amber"><i style="width:' + pct(u.dibayar,u.pokok) + '%"></i></div><div class="note">' + tr('u_paid', {dibayar:fmtJt(u.dibayar), pokok:fmtJt(u.pokok), pct:pctTxt(u.dibayar,u.pokok)}) + '</div>';
+    else bar = '<div class="note" style="margin-top:4px">' + t('u_david_note') + '</div>';
+    return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="kv" style="border:none;padding:0"><span class="k" style="color:var(--ink);font-weight:600">' + u.jenis + '</span><span class="v">' + t('u_sisa_pre') + fmtJt(u.sisa) + '</span></div>' + bar + '</div>';
   }).join('');
   document.getElementById('jEdit').innerHTML = DATA.jadwal.map(function(j){
     var lunas = String(j.status||'').toLowerCase().indexOf('lunas')>=0;
-    return '<div class="jrow"><div><div class="u">' + j.utang + '</div><div class="s">' + j.jadwal + ' • ' + fmt(j.jumlah) + ' • sisa setelahnya ' + fmtJt(j.sisaSetelah) + '</div></div>' +
+    return '<div class="jrow"><div><div class="u">' + j.utang + '</div><div class="s">' + j.jadwal + ' • ' + fmt(j.jumlah) + ' • ' + t('j_sisa') + ' ' + fmtJt(j.sisaSetelah) + '</div></div>' +
       (lunas
-        ? '<button class="btn warn small" onclick="debtAct(' + j.no + ',false)">Batalkan</button>'
-        : '<button class="btn small" onclick="debtAct(' + j.no + ',true)">Tandai Lunas</button>') + '</div>';
+        ? '<button class="btn warn small" onclick="debtAct(' + j.no + ',false)">' + t('btn_cancel') + '</button>'
+        : '<button class="btn small" onclick="debtAct(' + j.no + ',true)">' + t('btn_mark') + '</button>') + '</div>';
   }).join('');
   var lrows = (DATA.utangLunas||[]).map(function(u){
     return '<tr><td>' + u.jenis + '</td><td>' + fmtJt(u.pokok) + '</td><td><span class="pill lunas">LUNAS</span></td></tr>';
   }).join('');
-  document.getElementById('lTable').innerHTML = '<table><tr><th>Jenis Utang</th><th>Pokok</th><th>Status</th></tr>' + lrows + '</table>';
+  document.getElementById('lTable').innerHTML = '<table><tr><th>' + t('th_jenis') + '</th><th>' + t('th_pokok') + '</th><th>' + t('th_status') + '</th></tr>' + lrows + '</table>';
   document.getElementById('lTotal').textContent = fmt(DATA.totalLunas || 0);
 
   // --- SEWA: simulasi ---
   var nd = p.deposito + 300e6;
-  document.getElementById('simSewa').innerHTML = 'Deposito naik dari <b>' + fmtJt(p.deposito) + '</b> menjadi <b>' + fmtJt(nd) + '</b> — progress ke Rp1 M melonjak ke <b>' + pctTxt(nd,1e9) + '</b>, dan target Rp500 jt tinggal ' + fmtJt(Math.max(0, 500e6-nd)) + ' lagi.';
+  document.getElementById('sewaBig').textContent = fmtJt(60e6);
+  document.getElementById('simSewa').innerHTML = tr('sim_text', {dari:fmtJt(p.deposito), jadi:fmtJt(nd), pct:pctTxt(nd,1e9), t1:fmtJt(1e9), t500:fmtJt(500e6), sisa:fmtJt(Math.max(0, 500e6-nd))});
 
   // --- UPDATE: prefill (format mata uang rapi) ---
   document.getElementById('fDeposito').value = fmtInput(p.deposito);
@@ -514,20 +845,20 @@ function render(){
   var lastSav = null;
   (DATA.riwayat || []).forEach(function(r){ if (r.tabungan > 0) lastSav = r; });
   document.getElementById('lastSaving').innerHTML = lastSav
-    ? 'Catatan terakhir: <b>' + bulanLabel(lastSav.tanggal) + '</b> — ' + fmt(lastSav.tabungan)
-    : 'Belum ada catatan tabungan yang tersimpan.';
+    ? tr('sav_last', {bulan:bulanLabel(lastSav.tanggal), jumlah:fmt(lastSav.tabungan)})
+    : t('sav_none');
 
   renderChart();
   var rows = DATA.riwayat.slice().reverse().map(function(r){
     return '<tr><td>' + bulanLabel(r.tanggal) + '</td><td>' + fmtJt(r.deposito) + '</td><td>' + fmtJt(r.saham) + '</td><td>' + fmtJt(r.kas) + '</td><td><b>' + fmtJt(r.total) + '</b></td></tr>';
   }).join('');
-  document.getElementById('rTable').innerHTML = '<table><tr><th>Bulan</th><th>Deposito</th><th>Saham</th><th>Kas</th><th>Total</th></tr>' + rows + '</table>';
+  document.getElementById('rTable').innerHTML = '<table><tr><th>' + t('th_month') + '</th><th>' + t('th_deposito') + '</th><th>' + t('th_saham') + '</th><th>' + t('th_kas') + '</th><th>' + t('th_total') + '</th></tr>' + rows + '</table>';
 }
 
 function renderChart(){
   var el = document.getElementById('chart');
   var r = DATA.riwayat;
-  if (!r || r.length < 2) { el.innerHTML = '<p class="mut">Grafik muncul setelah ada minimal 2 baris riwayat.</p>'; return; }
+  if (!r || r.length < 2) { el.innerHTML = '<p class="mut">' + t('chart_empty') + '</p>'; return; }
   var W = 500, H = 170, PL = 8, PR = 8, PT = 14, PB = 22;
   var max = Math.max.apply(null, r.map(function(x){ return x.total })) * 1.15;
   var min = 0;
@@ -547,7 +878,7 @@ function renderChart(){
   el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%">' +
     line('total','#1D9D5F') + line('deposito','#C9920E') + dots('total','#1D9D5F') + dots('deposito','#C9920E') + labels +
     '<text x="' + X(r.length-1) + '" y="' + (Y(last.total)-8) + '" font-size="11" font-weight="700" fill="#1D9D5F" text-anchor="end">' + fmtJt(last.total) + '</text></svg>' +
-    '<div class="mut" style="font-size:11.5px">🟢 Total aset likuid &nbsp; 🟡 Deposito</div>';
+    '<div class="mut" style="font-size:11.5px">' + t('chart_legend') + '</div>';
 }
 
 function fmtInput(n){
@@ -590,27 +921,27 @@ function loadData(manual){
   fetch(SYNC_URL + '?action=data&key=' + encodeURIComponent(key()))
     .then(function(r){ return r.json() })
     .then(function(d){
-      if(!d.ok){ toast(d.error || 'Gagal memuat'); if(manual!==true && !DATA) showGate('Kode akses salah — coba lagi.'); return; }
+      if(!d.ok){ toast(d.error || t('toast_load_fail')); if(manual!==true && !DATA) showGate(t('err_wrong_key')); return; }
       DATA = d; showApp(); render();
-      if(manual) toast('Data diperbarui ✓');
+      if(manual) toast(t('toast_updated'));
     })
-    .catch(function(){ toast('Tidak bisa terhubung ke server data'); if(!DATA) showGate('Tidak bisa terhubung — periksa internet lalu coba lagi.'); });
+    .catch(function(){ toast(t('toast_conn')); if(!DATA) showGate(t('err_conn')); });
 }
 
 function post(body, btn){
-  if(btn){ btn.disabled = true; btn.textContent = 'Menyimpan…'; }
+  if(btn){ btn.disabled = true; btn.textContent = t('saving_word'); }
   body.key = key();
   return fetch(SYNC_URL, { method:'POST', headers:{ 'Content-Type':'text/plain' }, body: JSON.stringify(body) })
     .then(function(r){ return r.json() })
     .then(function(d){
-      if(btn){ btn.disabled = false; btn.textContent = btn._old || 'Simpan'; }
-      if(!d.ok){ toast(d.error || 'Gagal menyimpan'); return null; }
+      if(btn){ btn.disabled = false; btn.textContent = btn._old || t('btn_save_word'); }
+      if(!d.ok){ toast(d.error || t('toast_save_fail')); return null; }
       DATA = d; render();
       return d;
     })
     .catch(function(){
-      if(btn){ btn.disabled = false; btn.textContent = btn._old || 'Simpan'; }
-      toast('Tidak bisa terhubung ke server data'); return null;
+      if(btn){ btn.disabled = false; btn.textContent = btn._old || t('btn_save_word'); }
+      toast(t('toast_conn')); return null;
     });
 }
 
@@ -623,9 +954,9 @@ function submitMonthly(){
     saham: parseRp(document.getElementById('fSaham')),
     kas: parseRp(document.getElementById('fKas'))
   };
-  if(!body.tanggal){ toast('Pilih tanggal update dulu'); return; }
+  if(!body.tanggal){ toast(t('toast_pick_date')); return; }
   post(body, btn).then(function(d){
-    if(d){ toast('✓ Tersimpan: ' + (d.written || 'update posisi')); go('home'); }
+    if(d){ toast(t('toast_saved_pre') + (d.written || 'OK')); go('home'); }
   });
 }
 
@@ -637,20 +968,20 @@ function submitSavings(){
     tanggal: document.getElementById('fTanggalTab').value,
     tabungan: String(tabEl.value||'').replace(/[^\d]/g,'') === '' ? '' : parseRp(tabEl)
   };
-  if(!body.tanggal){ toast('Pilih tanggal catatan dulu'); return; }
-  if(body.tabungan === ''){ toast('Isi dulu jumlah tabungannya'); return; }
+  if(!body.tanggal){ toast(t('toast_pick_date_note')); return; }
+  if(body.tabungan === ''){ toast(t('toast_fill_saving')); return; }
   post(body, btn).then(function(d){
-    if(d){ toast('✓ ' + (d.written || 'Catatan tabungan tersimpan')); }
+    if(d){ toast('✓ ' + (d.written || t('toast_sav_saved'))); }
   });
 }
 
 function debtAct(no, paid){
   var j = (DATA.jadwal||[]).filter(function(x){ return x.no === no })[0];
-  var msg = paid ? ('Tandai LUNAS pembayaran "' + j.utang + '" (' + j.jadwal + ', ' + fmt(j.jumlah) + ')?')
-                 : ('Batalkan status Lunas untuk "' + j.utang + '"?');
+  var msg = paid ? tr('confirm_mark', {utang:j.utang, jadwal:j.jadwal, jumlah:fmt(j.jumlah)})
+                 : tr('confirm_unmark', {utang:j.utang});
   if(!confirm(msg)) return;
   post({ action: paid ? 'debtPaid' : 'debtUnpaid', jadwalNo: no }, null).then(function(d){
-    if(d) toast('✓ ' + (d.written || 'Status utang diperbarui'));
+    if(d) toast('✓ ' + (d.written || t('toast_debt')));
   });
 }
 
@@ -666,6 +997,7 @@ function showApp(){
   document.getElementById('nav').style.display = 'flex';
 }
 function boot(){
+  applyI18n();
   if(!key()){ showGate(); return; }
   var t = document.getElementById('fTanggal');
   if(t && !t.value){ var d = new Date(); t.value = d.toISOString().slice(0,10); }
