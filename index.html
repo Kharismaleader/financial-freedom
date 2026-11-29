@@ -124,14 +124,14 @@ svg text{font-family:inherit}
   <!-- APP -->
   <div id="app" style="display:none">
     <div class="hero">
-      <div class="kick">FINANCIAL FREEDOM</div>
-      <h1>🌱 Roadmap Rp10 jt/bulan</h1>
-      <div class="sub">Dari return deposito — untuk Tota & keluarga</div>
-      <div class="lbl" style="margin-top:14px">TOTAL ASET LIKUID</div>
+      <div class="kick" id="heroKick">FINANCIAL FREEDOM</div>
+      <h1 id="heroTitle">🌱 Roadmap Rp10 jt/bulan</h1>
+      <div class="sub" id="heroSub">Dari return deposito — untuk Tota & keluarga</div>
+      <div class="lbl" id="heroLbl" style="margin-top:14px">TOTAL ASET LIKUID</div>
       <div class="big" id="hTotal">—</div>
       <div class="row2">
-        <div class="mini"><div class="v" id="hReturn">—</div><div class="k">Return deposito bersih / bulan</div></div>
-        <div class="mini"><div class="v" id="hDer">—</div><div class="k">DER (utang vs ekuitas)</div></div>
+        <div class="mini"><div class="v" id="hReturn">—</div><div class="k" id="hReturnK">Return deposito bersih / bulan</div></div>
+        <div class="mini"><div class="v" id="hDer">—</div><div class="k" id="hDerK">DER (utang vs ekuitas)</div></div>
       </div>
       <div class="sub" id="hUpdated" style="margin-top:10px;font-size:11.5px"></div>
     </div>
@@ -195,41 +195,19 @@ svg text{font-family:inherit}
 
     <!-- TAB ASET -->
     <section id="tab-aset" class="tab">
-      <div class="pcard">
-        <div class="top"><span class="name">🏦 Deposito</span><span class="pct" id="dPct">—</span></div>
-        <div class="val" id="dVal">—</div>
-        <div class="bar"><i id="dBar" style="width:0%"></i></div>
-        <div class="note" id="dNote">—</div>
-      </div>
-      <div class="pcard">
-        <div class="top"><span class="name">📈 Saham</span><span class="pct" id="sPct">—</span></div>
-        <div class="val" id="sVal">—</div>
-        <div class="bar blue"><i id="sBar" style="width:0%"></i></div>
-        <div class="note" id="sNote">—</div>
-      </div>
-      <div class="pcard">
-        <div class="top"><span class="name">💵 Kas (bantalan)</span><span class="pct"></span></div>
-        <div class="val" id="kVal">—</div>
-        <div class="note">Bantalan kas untuk keperluan mendadak. Target aman ± Rp30 jt.</div>
+      <div class="pcard" style="text-align:center;padding:30px 16px 24px">
+        <div class="name" style="letter-spacing:1px">🏠 TOTAL ASET KELUARGA</div>
+        <div class="val" id="aBig" style="font-size:42px;margin:10px 0 6px">—</div>
+        <div class="note">Tanah, bangunan, modal kerja, deposito, saham & kas — sesuai rincian di Tracker Keuangan Bulanan.</div>
       </div>
 
       <div class="card">
-        <h2>🏠 Tanah & Bangunan</h2>
-        <div id="aProp"></div>
-        <div class="kv"><span class="k"><b>Total aset</b></span><span class="v" id="aTotal">—</span></div>
-        <div class="kv"><span class="k">Sisa utang</span><span class="v" id="aUtang">—</span></div>
-        <div class="kv"><span class="k"><b>Ekuitas / kekayaan bersih</b></span><span class="v" id="aEkuitas">—</span></div>
-        <div class="kv"><span class="k">DER (sehat bila &lt; 100%)</span><span class="v" id="aDer">—</span></div>
-      </div>
-
-      <div class="card">
-        <h2>🍽️ Aset Usaha — TOTA Cafe & Resto + Kolam Renang</h2>
-        <div class="kv"><span class="k">Lokasi</span><span class="v">Jl. Parapat KM 3,3, Pematang Siantar</span></div>
-        <div class="kv"><span class="k">Lahan</span><span class="v">Atas 1.050 m² (resto) • Bawah 3.250 m² (kolam & lahan kosong)</span></div>
-        <div class="kv"><span class="k">Google Maps</span><span class="v">⭐ 4,7 dari 83 ulasan (resto)</span></div>
-        <div class="kv"><span class="k">Status</span><span class="v">Tutup / non-operasional — rencana dihidupkan / disewakan</span></div>
-        <p class="note" style="margin-top:6px">Bukti nyata aset terverifikasi di Google Maps (21 Nov 2026) — resto di pinggir Jalan Lintas Parapat, kolam renang tepat di belakangnya. Potensi sewanya ada di tab 🏷️ Sewa.</p>
-        <a class="docbtn" href="https://maps.app.goo.gl/D272JnDGkiHtJjzP8?g_st=ic" target="_blank" rel="noopener"><span class="ic">📍</span><span><span class="t">Lihat di Google Maps</span><br><span class="d">TOTA Cafe & Resto — titik lokasi terverifikasi</span></span><span class="go">Buka ›</span></a>
+        <h2>💎 Kekayaan Bersih</h2>
+        <div class="kv"><span class="k">Total aset</span><span class="v" id="aTotal">—</span></div>
+        <div class="kv"><span class="k">Dikurangi: sisa utang</span><span class="v" id="aUtang" style="color:var(--red)">—</span></div>
+        <div class="kv"><span class="k"><b>Kekayaan bersih (ekuitas)</b></span><span class="v" id="aEkuitas" style="font-size:17px">—</span></div>
+        <div class="kv"><span class="k">DER (utang vs ekuitas — sehat bila &lt; 100%)</span><span class="v" id="aDer">—</span></div>
+        <div class="kv"><span class="k">Utang / total aset</span><span class="v" id="aDerAset">—</span></div>
       </div>
 
       <div class="card">
@@ -308,17 +286,17 @@ svg text{font-family:inherit}
         <p class="mut">Isi posisi terbaru — tersimpan langsung ke Tracker Keuangan Bulanan (tab Update Bulanan) dan seluruh aplikasi ikut berubah.</p>
         <label>Tanggal update</label>
         <input id="fTanggal" type="date">
-        <label>Deposito (Rp)</label>
-        <input id="fDeposito" type="number" inputmode="numeric" placeholder="103000000">
+        <label>Deposito</label>
+        <input id="fDeposito" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 103.000.000,-">
         <div class="hint" id="hDeposito"></div>
-        <label>Saham (Rp)</label>
-        <input id="fSaham" type="number" inputmode="numeric" placeholder="158000000">
+        <label>Saham</label>
+        <input id="fSaham" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 158.000.000,-">
         <div class="hint" id="hSaham"></div>
-        <label>Kas (Rp)</label>
-        <input id="fKas" type="number" inputmode="numeric" placeholder="11000000">
+        <label>Kas</label>
+        <input id="fKas" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 11.000.000,-">
         <div class="hint" id="hKas"></div>
-        <label>Tabungan bulan ini (Rp) — boleh kosong</label>
-        <input id="fTabungan" type="number" inputmode="numeric" placeholder="">
+        <label>Tabungan bulan ini — boleh kosong</label>
+        <input id="fTabungan" type="text" inputmode="numeric" autocomplete="off" placeholder="Rp 0,-">
         <div class="hint" id="hTabungan"></div>
         <button class="btn" id="btnMonthly" onclick="submitMonthly()">💾 Simpan Update Bulanan</button>
         <a class="docbtn" href="https://docs.google.com/spreadsheets/d/1UKZDspklBYb_q6IYT5RUXZrwb3A_eyIbUsuvytRz9Zw/edit" target="_blank" rel="noopener"><span class="ic">📊</span><span><span class="t">Tracker Keuangan Bulanan</span><br><span class="d">Google Sheets — sumber data aplikasi ini</span></span><span class="go">Buka ›</span></a>
@@ -363,7 +341,7 @@ svg text{font-family:inherit}
 </div>
 
 <nav id="nav" style="display:none">
-  <button id="n-home" class="on" onclick="go('home')"><span class="ic">🏠</span>Gambaran</button>
+  <button id="n-home" class="on" onclick="go('home')"><span class="ic">🏠</span>Home</button>
   <button id="n-aset" onclick="go('aset')"><span class="ic">🏦</span>Aset</button>
   <button id="n-utang" onclick="go('utang')"><span class="ic">💳</span>Utang</button>
   <button id="n-sewa" onclick="go('sewa')"><span class="ic">🏷️</span>Sewa</button>
@@ -376,6 +354,53 @@ svg text{font-family:inherit}
 var SYNC_URL = 'https://script.google.com/macros/s/AKfycbwOEzBKhUu7xxZInGlaQ9RHQF9AOh8gALG0Hkx-WopNSjpyG2qcTnCt64AQhYMTmoG4qA/exec';
 var DATA = null;
 var TABS = ['home','aset','utang','sewa','update','plan'];
+var CURTAB = 'home';
+
+function derTxt(d){ return (d*100).toLocaleString('id-ID',{maximumFractionDigits:2}) + '%'; }
+
+function renderHero(tab){
+  if(!DATA || !DATA.ok) return;
+  var p = DATA.posisi;
+  var kick = document.getElementById('heroKick'), title = document.getElementById('heroTitle'),
+      sub = document.getElementById('heroSub'), lbl = document.getElementById('heroLbl'),
+      big = document.getElementById('hTotal'), v1 = document.getElementById('hReturn'),
+      k1 = document.getElementById('hReturnK'), v2 = document.getElementById('hDer'),
+      k2 = document.getElementById('hDerK');
+  document.getElementById('hUpdated').textContent = 'Data per ' + (DATA.riwayat.length ? bulanLabel(DATA.riwayat[DATA.riwayat.length-1].tanggal) : '—');
+  if (tab === 'aset') {
+    kick.textContent = 'ASET KELUARGA'; title.textContent = '🏦 Total Aset Kami';
+    sub.textContent = 'Seluruh kekayaan keluarga — tanah, bangunan, deposito, saham & kas';
+    lbl.textContent = 'TOTAL ASET'; big.textContent = fmt(p.totalAset);
+    v1.textContent = fmtJt(p.ekuitas); k1.textContent = 'Kekayaan bersih (aset − utang)';
+    v2.textContent = derTxt(p.der); k2.textContent = 'DER (utang vs ekuitas)';
+  } else if (tab === 'utang') {
+    var next = null;
+    (DATA.jadwal||[]).forEach(function(j){ if (!next && String(j.status||'').toLowerCase().indexOf('lunas') < 0) next = j; });
+    kick.textContent = 'MANAJEMEN UTANG'; title.textContent = '💳 Utang Keluarga';
+    sub.textContent = 'Bebas hutang Desember 2031 — jadwalnya jelas, tinggal dijalani';
+    lbl.textContent = 'TOTAL SISA UTANG'; big.textContent = fmt(p.sisaUtang);
+    v1.textContent = fmtJt(DATA.totalLunas || 0); k1.textContent = 'Pokok sudah dilunasi (10 utang)';
+    v2.textContent = next ? fmtJt(next.jumlah) : '—'; k2.textContent = next ? ('Berikutnya: ' + next.utang + ' — ' + next.jadwal) : 'Semua terjadwal lunas';
+  } else if (tab === 'sewa') {
+    kick.textContent = 'POTENSI SEWA'; title.textContent = '🏷️ TOTA Cafe & Resto + Kolam';
+    sub.textContent = 'Jl. Parapat KM 3,3, Pematang Siantar — pinggir jalan lintas wisata Danau Toba';
+    lbl.textContent = 'ESTIMASI TENGAH — PAKET LENGKAP / TAHUN'; big.textContent = 'Rp180 jt';
+    v1.textContent = 'Rp60 jt/thn'; k1.textContent = 'Penawaran berjalan — flat 5 tahun';
+    v2.textContent = '± Rp150–170 jt'; k2.textContent = 'Patokan formula Pergub / tahun';
+  } else if (tab === 'plan') {
+    kick.textContent = 'RENCANA BESAR'; title.textContent = '🗺️ Menuju Rp10 jt/bulan';
+    sub.textContent = 'Target akhir: deposito Rp2 miliar = return bersih Rp10 jt/bulan';
+    lbl.textContent = 'DEPOSITO SAAT INI'; big.textContent = fmt(p.deposito);
+    v1.textContent = pctTxt(p.deposito, 2e9); k1.textContent = 'Progress ke Rp2 M';
+    v2.textContent = '± Agu 2028'; k2.textContent = 'Milestone deposito Rp500 jt';
+  } else { // home & update: header tetap
+    kick.textContent = 'FINANCIAL FREEDOM'; title.textContent = '🌱 Roadmap Rp10 jt/bulan';
+    sub.textContent = 'Dari return deposito — untuk Tota & keluarga';
+    lbl.textContent = 'TOTAL ASET LIKUID'; big.textContent = fmt(p.totalLikuid);
+    v1.textContent = fmt(p.returnBulan); k1.textContent = 'Return deposito bersih / bulan';
+    v2.textContent = derTxt(p.der); k2.textContent = 'DER (utang vs ekuitas)';
+  }
+}
 
 function key(){ try{ return localStorage.getItem('ff-key')||'' }catch(e){ return '' } }
 function saveKey(){
@@ -422,10 +447,7 @@ function findAset(kata){
 function render(){
   if(!DATA || !DATA.ok) return;
   var p = DATA.posisi;
-  document.getElementById('hTotal').textContent = fmt(p.totalLikuid);
-  document.getElementById('hReturn').textContent = fmt(p.returnBulan);
-  document.getElementById('hDer').textContent = (p.der*100).toLocaleString('id-ID',{maximumFractionDigits:2}) + '%';
-  document.getElementById('hUpdated').textContent = 'Data per ' + (DATA.riwayat.length ? bulanLabel(DATA.riwayat[DATA.riwayat.length-1].tanggal) : '—');
+  renderHero(CURTAB);
   document.getElementById('fTime').textContent = DATA.serverTime || '—';
 
   // --- GAMBARAN (mirror infografik) ---
@@ -453,25 +475,13 @@ function render(){
     document.getElementById('gTanahBar').style.width = pct(land.dibayar, land.pokok) + '%';
   }
 
-  // --- ASET ---
-  document.getElementById('dVal').textContent = fmt(p.deposito);
-  document.getElementById('dPct').textContent = pctTxt(p.deposito,1e9) + ' ke Rp1 M';
-  document.getElementById('dBar').style.width = pct(p.deposito,1e9) + '%';
-  document.getElementById('dNote').innerHTML = 'Target antara Rp1 miliar — sisa <b>' + fmtJt(1e9 - p.deposito) + '</b>. Target utama Rp2 miliar (' + pctTxt(p.deposito,2e9) + '%) = return bersih Rp10 jt/bulan.';
-  document.getElementById('sVal').textContent = fmt(p.saham);
-  document.getElementById('sPct').textContent = pctTxt(p.saham,250e6) + ' ke Rp250 jt';
-  document.getElementById('sBar').style.width = pct(p.saham,250e6) + '%';
-  document.getElementById('sNote').innerHTML = 'Target saham ± Rp250 jt — sisa <b>' + fmtJt(250e6 - p.saham) + '</b>. Terkunci sampai 2027.';
-  document.getElementById('kVal').textContent = fmt(p.kas);
-  var propRows = ['tanah atas','tanah bawah','bangunan','modal kerja'].map(function(k){
-    var a = findAset(k); if(!a) return '';
-    return '<div class="kv"><span class="k">' + a.komponen + '</span><span class="v">' + fmtJt(a.nilai) + '</span></div>';
-  }).join('');
-  document.getElementById('aProp').innerHTML = propRows;
+  // --- ASET (ringkas: total besar, kekayaan bersih, DER) ---
+  document.getElementById('aBig').textContent = fmt(p.totalAset);
   document.getElementById('aTotal').textContent = fmt(p.totalAset);
-  document.getElementById('aUtang').textContent = fmt(p.sisaUtang);
+  document.getElementById('aUtang').textContent = '− ' + fmt(p.sisaUtang);
   document.getElementById('aEkuitas').textContent = fmt(p.ekuitas);
-  document.getElementById('aDer').textContent = (p.der*100).toLocaleString('id-ID',{maximumFractionDigits:2}) + '%';
+  document.getElementById('aDer').textContent = derTxt(p.der);
+  document.getElementById('aDerAset').textContent = pctTxt(p.sisaUtang, p.totalAset);
 
   // --- UTANG ---
   document.getElementById('uSisaTotal').textContent = 'total sisa ' + fmtJt(p.sisaUtang);
@@ -498,11 +508,11 @@ function render(){
   var nd = p.deposito + 300e6;
   document.getElementById('simSewa').innerHTML = 'Deposito naik dari <b>' + fmtJt(p.deposito) + '</b> menjadi <b>' + fmtJt(nd) + '</b> — progress ke Rp1 M melonjak ke <b>' + pctTxt(nd,1e9) + '</b>, dan target Rp500 jt tinggal ' + fmtJt(Math.max(0, 500e6-nd)) + ' lagi.';
 
-  // --- UPDATE: prefill ---
-  document.getElementById('fDeposito').value = p.deposito || '';
-  document.getElementById('fSaham').value = p.saham || '';
-  document.getElementById('fKas').value = p.kas || '';
-  ['fDeposito','fSaham','fKas','fTabungan'].forEach(bindHint);
+  // --- UPDATE: prefill (format mata uang rapi) ---
+  document.getElementById('fDeposito').value = fmtInput(p.deposito);
+  document.getElementById('fSaham').value = fmtInput(p.saham);
+  document.getElementById('fKas').value = fmtInput(p.kas);
+  ['fDeposito','fSaham','fKas','fTabungan'].forEach(bindMoney);
 
   renderChart();
   var rows = DATA.riwayat.slice().reverse().map(function(r){
@@ -537,22 +547,39 @@ function renderChart(){
     '<div class="mut" style="font-size:11.5px">🟢 Total aset likuid &nbsp; 🟡 Deposito</div>';
 }
 
-function bindHint(id){
+function fmtInput(n){
+  if (n === '' || n === null || typeof n === 'undefined') return '';
+  var digits = String(Math.round(Number(n)||0));
+  return 'Rp ' + Number(digits).toLocaleString('id-ID') + ',-';
+}
+function parseRp(el){
+  return Number(String(el.value||'').replace(/[^\d]/g,'')) || 0;
+}
+function bindMoney(id){
   var el = document.getElementById(id);
   var hint = document.getElementById('h' + id.substring(1));
   if(!el || el._bound) return; el._bound = true;
-  el.addEventListener('input', function(){
-    var v = Number(el.value)||0;
+  function refresh(){
+    var v = parseRp(el);
     hint.textContent = v ? '= ' + fmtJt(v) : '';
+  }
+  el.addEventListener('input', function(){
+    var digits = String(el.value||'').replace(/[^\d]/g,'');
+    el.value = digits ? ('Rp ' + Number(digits).toLocaleString('id-ID') + ',-') : '';
+    // Karet tetap sebelum akhiran ",-"
+    try { var pos = Math.max(0, el.value.length - 2); el.setSelectionRange(pos, pos); } catch(e){}
+    refresh();
   });
-  el.dispatchEvent(new Event('input'));
+  refresh();
 }
 
 function go(tab){
+  CURTAB = tab;
   TABS.forEach(function(t){
     document.getElementById('tab-' + t).classList.toggle('on', t===tab);
     document.getElementById('n-' + t).classList.toggle('on', t===tab);
   });
+  renderHero(tab);
   window.scrollTo(0,0);
 }
 
@@ -586,13 +613,14 @@ function post(body, btn){
 
 function submitMonthly(){
   var btn = document.getElementById('btnMonthly'); btn._old = btn.textContent;
+  var tabEl = document.getElementById('fTabungan');
   var body = {
     action: 'monthly',
     tanggal: document.getElementById('fTanggal').value,
-    deposito: Number(document.getElementById('fDeposito').value)||0,
-    saham: Number(document.getElementById('fSaham').value)||0,
-    kas: Number(document.getElementById('fKas').value)||0,
-    tabungan: document.getElementById('fTabungan').value === '' ? '' : Number(document.getElementById('fTabungan').value)||0
+    deposito: parseRp(document.getElementById('fDeposito')),
+    saham: parseRp(document.getElementById('fSaham')),
+    kas: parseRp(document.getElementById('fKas')),
+    tabungan: String(tabEl.value||'').replace(/[^\d]/g,'') === '' ? '' : parseRp(tabEl)
   };
   if(!body.tanggal){ toast('Pilih tanggal update dulu'); return; }
   post(body, btn).then(function(d){
