@@ -245,28 +245,16 @@ svg text{font-family:inherit}
 
     <!-- TAB SEWA -->
     <section id="tab-sewa" class="tab">
-      <div class="card">
-        <h2>🏷️ Potensi Sewa TOTA Cafe & Resto + Kolam Renang</h2>
-        <p class="mut">Estimasi sewa per tahun berdasarkan nilai aset, lokasi pinggir jalan lintas, dan pembanding pasar Pematang Siantar:</p>
-        <table>
-          <tr><th>Paket</th><th>Rendah</th><th>Tengah</th><th>Tinggi</th></tr>
-          <tr><td><b>Paket lengkap</b><br><span class="mut">resto + kolam + 4.300 m²</span></td><td>Rp120 jt</td><td><b>Rp180 jt</b></td><td>Rp250 jt</td></tr>
-          <tr><td><b>Resto saja</b></td><td>Rp85 jt</td><td><b>Rp125 jt</b></td><td>Rp175 jt</td></tr>
-          <tr><td><b>Kolam saja</b></td><td>Rp35 jt</td><td><b>Rp55 jt</b></td><td>Rp80 jt</td></tr>
-        </table>
-        <div class="kv" style="margin-top:8px"><span class="k">Patokan resmi (Pergub Sumut 12/2024)</span></div>
-        <p class="mut">Formula pemerintah: sewa tanah 3,33% × nilai tanah + bangunan 6,64% × nilai bangunan. Untuk seluruh kompleks hasilnya ± <b>Rp150–170 jt/tahun</b> — jadi estimasi tengah Rp180 jt itu wajar. Untuk paket 2.300 m² di bawah, patokan formulanya ± Rp147 jt/tahun.</p>
-        <div class="kv"><span class="k">Pembanding pasar</span></div>
-        <p class="mut">Ruko jalan utama Siantar: <b>Rp150 jt/tahun</b> untuk lahan hanya 128 m². Ruko prime hook: Rp350 jt/tahun. Lahan kami ribuan m² + bangunan + peralatan lengkap.</p>
-      </div>
-
       <div class="card" style="border-color:var(--gold)">
-        <h2>🤝 Penawaran Sewa Berjalan</h2>
-        <div class="kv"><span class="k">Paket</span><span class="v">Tanah atas 1.100 m² + kolam & tanah bawah 1.200 m²</span></div>
-        <div class="kv"><span class="k">Harga disepakati</span><span class="v">Rp60 jt/tahun — FLAT 5 tahun</span></div>
-        <div class="kv"><span class="k">Pembayaran</span><span class="v">Lunas di muka Rp300 jt + deposit Rp15 jt</span></div>
+        <h2>🤝 Harga Sewa — FIX</h2>
+        <div style="text-align:center;padding:6px 0 2px">
+          <div style="font-size:34px;font-weight:800;color:var(--dark)">Rp60 jt<span style="font-size:16px;font-weight:600"> / tahun</span></div>
+          <div class="mut">FLAT 5 tahun — tanpa kenaikan</div>
+        </div>
+        <div class="kv"><span class="k">Paket</span><span class="v">Tanah atas 1.100 m² + kolam & tanah bawah 1.200 m² (total 2.300 m²)</span></div>
+        <div class="kv"><span class="k">Total 5 tahun</span><span class="v">Rp300 jt — lunas di muka saat serah terima</span></div>
+        <div class="kv"><span class="k">Deposit</span><span class="v">Rp15 jt (3 bulan) — dikembalikan di akhir masa bila tidak ada kerusakan</span></div>
         <div class="kv"><span class="k">Status</span><span class="v">Pitching 23 Nov 2026 — draf kontrak v2</span></div>
-        <p class="mut" style="margin-top:8px">Harga ini di bawah patokan formula resmi (± Rp147 jt/tahun) — disengaja agar menarik dan cepat tersewa, tetap menguntungkan kedua pihak.</p>
         <div class="kv" style="margin-top:6px"><span class="k">💡 Simulasi bila lunas diterima & masuk deposito</span></div>
         <p class="mut" id="simSewa">—</p>
       </div>
@@ -384,9 +372,9 @@ function renderHero(tab){
   } else if (tab === 'sewa') {
     kick.textContent = 'POTENSI SEWA'; title.textContent = '🏷️ TOTA Cafe & Resto + Kolam';
     sub.textContent = 'Jl. Parapat KM 3,3, Pematang Siantar — pinggir jalan lintas wisata Danau Toba';
-    lbl.textContent = 'ESTIMASI TENGAH — PAKET LENGKAP / TAHUN'; big.textContent = 'Rp180 jt';
-    v1.textContent = 'Rp60 jt/thn'; k1.textContent = 'Penawaran berjalan — flat 5 tahun';
-    v2.textContent = '± Rp150–170 jt'; k2.textContent = 'Patokan formula Pergub / tahun';
+    lbl.textContent = 'HARGA SEWA FIX / TAHUN'; big.textContent = 'Rp60 jt';
+    v1.textContent = 'Rp300 jt'; k1.textContent = 'Total 5 tahun — lunas di muka';
+    v2.textContent = 'Rp15 jt'; k2.textContent = 'Deposit 3 bulan';
   } else if (tab === 'plan') {
     kick.textContent = 'RENCANA BESAR'; title.textContent = '🗺️ Menuju Rp10 jt/bulan';
     sub.textContent = 'Target akhir: deposito Rp2 miliar = return bersih Rp10 jt/bulan';
