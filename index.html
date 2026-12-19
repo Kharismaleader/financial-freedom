@@ -229,7 +229,7 @@ svg text{font-family:inherit}
       </div>
 
       <div class="card">
-        <h2><span data-i18n="graf_h">📈 Grafik Pembayaran Hutang</span> <span class="r" data-i18n="graf_r">total hutang</span></h2>
+        <h2><span data-i18n="graf_h">📉 Grafik Penurunan Hutang</span> <span class="r" data-i18n="graf_r">menuju 0 • Des 2031</span></h2>
         <div id="debtChart"></div>
       </div>
 
@@ -441,10 +441,10 @@ id: {
   jad_h:'🗓️ Jadwal Pembayaran', jad_r:'bebas hutang Des 2031',
   jad_note:'Sudah membayar? Tekan <b>Tandai Lunas</b> — status & sisa utang di Tracker langsung diperbarui. Salah tekan? Bisa dibatalkan.',
   btn_mark:'Tandai Lunas', btn_cancel:'Batalkan', j_sisa:'sisa setelahnya',
-  graf_h:'📈 Grafik Pembayaran Hutang', graf_r:'total hutang', graf_lama:'Lama',
-  graf_legend:'🟢 Sudah dibayar (termasuk 10 hutang lama yang sudah lunas) &nbsp; 🟠 Terjadwal &nbsp; 🟡 Garis: sisa total hutang (angka dalam Rp jt)',
+  graf_h:'📉 Grafik Penurunan Hutang', graf_r:'menuju 0 • Des 2031', graf_lama:'Lama', graf_total:'Total', graf_now:'sekarang',
+  graf_legend:'🟢 Garis: sisa total hutang (angka dalam Rp jt) • titik besar: posisi sekarang',
   graf_sum:'Total seluruh hutang <b>{total}</b> • Sudah dibayar <b>{dibayar}</b> ({pct}) • Sisa <b>{sisa}</b>',
-  graf_note:'Batang pertama ("Lama") adalah gabungan 10 hutang lama yang sudah lunas. Batang Jan 27 adalah pinjaman Bg. David.',
+  graf_note:'Penurunan pertama ("Lama") adalah gabungan 10 hutang lama yang sudah lunas. Penurunan Jan 27 adalah pelunasan pinjaman Bg. David.',
   j_land:'Jual/Beli Tanah — angsuran ke-{n} dari 7', j_land_last:'Jual/Beli Tanah — angsuran ke-7 dari 7 (terakhir)',
   pj_h:'📜 Perjanjian Jual Beli Tanah', pj_penjual_k:'Penjual', pj_pembeli_k:'Pembeli',
   pj_tanggal_k:'Tanggal perjanjian', pj_tanggal_v:'24 Februari 2023 — Pematangsiantar',
@@ -550,10 +550,10 @@ en: {
   jad_h:'🗓️ Payment Schedule', jad_r:'debt-free Dec 2031',
   jad_note:'Already paid? Tap <b>Mark Paid</b> — the status & remaining debt in the Tracker update immediately. Tapped by mistake? You can undo it.',
   btn_mark:'Mark Paid', btn_cancel:'Undo', j_sisa:'remaining after',
-  graf_h:'📈 Debt Payment Chart', graf_r:'total debt', graf_lama:'Old',
-  graf_legend:'🟢 Already paid (including the 10 old paid-off debts) &nbsp; 🟠 Scheduled &nbsp; 🟡 Line: total debt remaining (figures in Rp million)',
+  graf_h:'📉 Debt Decline Chart', graf_r:'down to 0 • Dec 2031', graf_lama:'Old', graf_total:'Total', graf_now:'now',
+  graf_legend:'🟢 Line: total debt remaining (figures in Rp million) • big dot: current position',
   graf_sum:'Total debt <b>{total}</b> • Already paid <b>{dibayar}</b> ({pct}) • Remaining <b>{sisa}</b>',
-  graf_note:'The first bar ("Old") aggregates the 10 old paid-off debts. The Jan 27 bar is the loan from Bg. David.',
+  graf_note:'The first drop ("Old") aggregates the 10 old paid-off debts. The Jan 27 drop is the Bg. David loan payoff.',
   j_land:'Land Purchase — installment {n} of 7', j_land_last:'Land Purchase — installment 7 of 7 (final)',
   pj_h:'📜 Land Sale Agreement', pj_penjual_k:'Sellers', pj_pembeli_k:'Buyer',
   pj_tanggal_k:'Agreement date', pj_tanggal_v:'24 February 2023 — Pematangsiantar',
@@ -659,10 +659,10 @@ jp: {
   jad_h:'🗓️ 返済スケジュール', jad_r:'2031年12月に完済',
   jad_note:'支払い済みですか？<b>完済にする</b>を押すと、トラッカーのステータスと残高がすぐ更新されます。間違えて押しても取り消せます。',
   btn_mark:'完済にする', btn_cancel:'取り消す', j_sisa:'返済後の残高',
-  graf_h:'📈 へんさいグラフ', graf_r:'ぜんぶのしゃっきん', graf_lama:'むかし',
-  graf_legend:'🟢 しはらいずみ（むかしの10けんのしゃっきんをふくむ） &nbsp; 🟠 よてい &nbsp; 🟡 せん：しゃっきんののこり（すうじは Rp 100まんたんい）',
+  graf_h:'📉 しゃっきんのへりかたグラフ', graf_r:'2031ねん12がつに 0へ', graf_lama:'むかし', graf_total:'ぜんぶ', graf_now:'いま',
+  graf_legend:'🟢 せん：しゃっきんののこり（すうじは Rp 100まんたんい）• おおきなてん：いまのいち',
   graf_sum:'しゃっきんぜんぶ <b>{total}</b> • しはらいずみ <b>{dibayar}</b>（{pct}） • のこり <b>{sisa}</b>',
-  graf_note:'いちばんひだりのバー（「むかし」）は、かんさいしたむかしのしゃっきん10けんのごうけいです。27ねん1がつのバーは Bg. David からのしゃっきんです。',
+  graf_note:'さいしょのへり（「むかし」）は、かんさいしたむかしのしゃっきん10けんのごうけいです。27ねん1がつのへりは Bg. David からのしゃっきんのかんさいです。',
   j_land:'とちのばいばい — 7かいのうち {n}かいめ', j_land_last:'とちのばいばい — 7かいのうち 7かいめ（さいご）',
   pj_h:'📜 とちばいばいのけいやく', pj_penjual_k:'うりて', pj_pembeli_k:'かいて',
   pj_tanggal_k:'けいやくのひ', pj_tanggal_v:'2023ねん2がつ24にち — Pematangsiantar',
@@ -972,7 +972,8 @@ function renderDebtChart(){
   var davidPokok = Math.max(david ? (david.sisa||0) : 0, davidJ ? (davidJ.jumlah||0) : 0, 72e6);
   function isLunas(j){ return !!j && String(j.status||'').toLowerCase().indexOf('lunas') >= 0; }
   var staticLand = [100e6, 100e6, 100e6, 100e6, 150e6];
-  var bars = [
+  // Kejadian pembayaran berurutan; grafik = sisa total hutang setelah tiap kejadian
+  var events = [
     { label: t('graf_lama'), amt: totalLunas, paid: true },
     { label: blnShort(2, 2023), amt: 450e6, paid: true },
     { label: blnShort(12, 2025), amt: 100e6, paid: true },
@@ -980,49 +981,67 @@ function renderDebtChart(){
     { label: blnShort(1, 2027), amt: davidJ ? davidJ.jumlah : davidPokok, paid: isLunas(davidJ) }
   ];
   for (var i = 0; i < 5; i++) {
-    bars.push({ label: blnShort(12, 2027 + i), amt: landJ[i] ? landJ[i].jumlah : staticLand[i], paid: isLunas(landJ[i]) });
+    events.push({ label: blnShort(12, 2027 + i), amt: landJ[i] ? landJ[i].jumlah : staticLand[i], paid: isLunas(landJ[i]) });
   }
   var totalPokok = totalLunas + landPokok + davidPokok;
-  var cum = 0, sisa = bars.map(function(b){ cum += b.amt; return totalPokok - cum; });
+  // Titik grafik: mulai dari total hutang, lalu sisa setelah tiap pembayaran
+  var cum = 0;
+  var points = [{ label: t('graf_total'), sisa: totalPokok, paid: true }];
+  events.forEach(function(ev){ cum += ev.amt; points.push({ label: ev.label, sisa: totalPokok - cum, paid: ev.paid }); });
   var lastPaid = 0;
-  bars.forEach(function(b, i){ if (b.paid) lastPaid = i; });
-  var sisaNow = (DATA.posisi && DATA.posisi.sisaUtang != null) ? DATA.posisi.sisaUtang : sisa[lastPaid];
+  events.forEach(function(ev, i){ if (ev.paid) lastPaid = i + 1; });
+  var sisaNow = (DATA.posisi && DATA.posisi.sisaUtang != null) ? DATA.posisi.sisaUtang : points[lastPaid].sisa;
   var sudah = totalPokok - sisaNow;
+  // Titik "sekarang": cocokkan sisa saat ini, cadangan = pembayaran lunas terakhir
+  var curIdx = -1;
+  points.forEach(function(p, i){ if (Math.abs(p.sisa - sisaNow) < 1) curIdx = i; });
+  if (curIdx < 0) curIdx = lastPaid;
 
-  var W = 500, H = 210, PL = 10, PR = 10, PT = 20, PB = 24;
-  var maxV = Math.max.apply(null, sisa) * 1.1;
-  var slot = (W - PL - PR) / bars.length, barW = 30;
-  function X(i){ return PL + slot * i + slot / 2; }
+  var W = 500, H = 210, PL = 14, PR = 14, PT = 26, PB = 24;
+  var maxV = totalPokok * 1.08;
+  function X(i){ return PL + (W - PL - PR) * i / (points.length - 1); }
   function Y(v){ return PT + (H - PT - PB) * (1 - v / maxV); }
-  function jtLbl(n){
-    var v = Math.round(n / 1e5) / 10;
-    var s2 = (v % 1 === 0) ? String(v) : v.toFixed(1);
-    return LANG === 'id' ? s2.replace('.', ',') : s2;
-  }
   function sisaLbl(n){ return Math.round(n / 1e6).toLocaleString(LOCALES[LANG]); }
+  function totalLbl(n){ return (n / 1e6).toLocaleString(LOCALES[LANG], {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
   function fmtJt2(n){ // Rp jt dengan 2 desimal (JP tetap format 億/万)
     if (LANG === 'jp') return fmtJt(n);
     return 'Rp ' + (n / 1e6).toLocaleString(LOCALES[LANG], {maximumFractionDigits: 2}) + (LANG === 'en' ? ' m' : ' jt');
   }
   var base = Y(0);
+  // Jalur tangga: mendatar lalu turun tegak di tiap pembayaran
+  var step = 'M ' + X(0).toFixed(1) + ' ' + Y(points[0].sisa).toFixed(1);
+  for (var k = 1; k < points.length; k++) {
+    step += ' L ' + X(k).toFixed(1) + ' ' + Y(points[k - 1].sisa).toFixed(1);
+    step += ' L ' + X(k).toFixed(1) + ' ' + Y(points[k].sisa).toFixed(1);
+  }
   var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%">';
+  svg += '<path d="' + step + ' L ' + X(points.length - 1).toFixed(1) + ' ' + base.toFixed(1) + ' L ' + X(0).toFixed(1) + ' ' + base.toFixed(1) + ' Z" fill="rgba(29,157,95,0.16)"/>';
   svg += '<line x1="' + PL + '" y1="' + base + '" x2="' + (W - PR) + '" y2="' + base + '" stroke="var(--line)" stroke-width="1"/>';
-  bars.forEach(function(b, i){
-    var y = Y(b.amt);
-    svg += '<rect x="' + (X(i) - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + Math.max(2, base - y).toFixed(1) + '" rx="3" fill="' + (b.paid ? '#1D9D5F' : '#E8B04B') + '"/>';
-    svg += '<text x="' + X(i).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" font-size="10" font-weight="700" fill="var(--ink)" text-anchor="middle">' + jtLbl(b.amt) + '</text>';
-    svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" font-size="10" fill="var(--mute)" text-anchor="middle">' + b.label + '</text>';
+  svg += '<path d="' + step + '" fill="none" stroke="#1D9D5F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  points.forEach(function(p, i){
+    if (i === curIdx) {
+      svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.sisa).toFixed(1) + '" r="9" fill="rgba(201,146,14,0.25)"/>';
+      svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.sisa).toFixed(1) + '" r="5.5" fill="#C9920E" stroke="#fff" stroke-width="2"/>';
+    } else if (i < curIdx) {
+      svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.sisa).toFixed(1) + '" r="3.5" fill="#1D9D5F" stroke="#fff" stroke-width="1.5"/>';
+    } else {
+      svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.sisa).toFixed(1) + '" r="3.5" fill="#fff" stroke="#E8B04B" stroke-width="2"/>';
+    }
   });
-  svg += '<polyline fill="none" stroke="#C9920E" stroke-width="2.5" points="' +
-    sisa.map(function(v, i){ return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ') + '"/>';
-  sisa.forEach(function(v, i){
-    svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.5" fill="#C9920E"/>';
+  // Label nilai di atas tiap dataran tangga; titik terakhir (0) di ujung kanan
+  points.forEach(function(p, i){
+    var isCur = i === curIdx;
+    var lbl = i === 0 ? totalLbl(p.sisa) : sisaLbl(p.sisa);
+    var lx, anchor;
+    if (i < points.length - 1) { lx = (X(i) + X(i + 1)) / 2; anchor = 'middle'; }
+    else { lx = X(i) + 4; anchor = 'end'; }
+    svg += '<text x="' + lx.toFixed(1) + '" y="' + (Y(p.sisa) - 7).toFixed(1) + '" font-size="' + (isCur ? 12 : 10) + '" font-weight="' + (isCur || i === 0 || i === points.length - 1 ? 800 : 600) + '" fill="' + (isCur ? '#C9920E' : 'var(--ink)') + '" text-anchor="' + anchor + '">' + lbl + '</text>';
+    var xa = i === 0 ? 'start' : (i === points.length - 1 ? 'end' : 'middle');
+    var xx = i === 0 ? X(i) - 4 : (i === points.length - 1 ? X(i) + 4 : X(i));
+    svg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 8) + '" font-size="9.5" fill="var(--mute)" text-anchor="' + xa + '">' + p.label + '</text>';
   });
-  [0, lastPaid, sisa.length - 1].forEach(function(i){
-    var anchor = i === 0 ? 'start' : (i === sisa.length - 1 ? 'end' : 'middle');
-    var dx = i === 0 ? -6 : (i === sisa.length - 1 ? 6 : 0);
-    svg += '<text x="' + (X(i) + dx).toFixed(1) + '" y="' + (Y(sisa[i]) - 8).toFixed(1) + '" font-size="11" font-weight="800" fill="#C9920E" text-anchor="' + anchor + '">' + sisaLbl(sisa[i]) + '</text>';
-  });
+  // Tag "sekarang" di bawah titik posisi saat ini
+  svg += '<text x="' + X(curIdx).toFixed(1) + '" y="' + (Y(points[curIdx].sisa) + 20).toFixed(1) + '" font-size="10" font-weight="800" fill="#C9920E" text-anchor="middle">' + t('graf_now') + '</text>';
   svg += '</svg>';
   el.innerHTML = svg +
     '<div class="mut" style="font-size:11.5px">' + t('graf_legend') + '</div>' +
