@@ -229,9 +229,28 @@ svg text{font-family:inherit}
       </div>
 
       <div class="card">
+        <h2><span data-i18n="graf_h">📈 Grafik Pembayaran Hutang</span> <span class="r" data-i18n="graf_r">total hutang</span></h2>
+        <div id="debtChart"></div>
+      </div>
+
+      <div class="card">
         <h2><span data-i18n="jad_h">🗓️ Jadwal Pembayaran</span> <span class="r" data-i18n="jad_r">bebas hutang Des 2031</span></h2>
         <p class="mut" style="margin-bottom:4px" data-i18n="jad_note">Sudah membayar? Tekan <b>Tandai Lunas</b> — status & sisa utang di Tracker langsung diperbarui. Salah tekan? Bisa dibatalkan.</p>
         <div id="jEdit"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="pj_h">📜 Perjanjian Jual Beli Tanah</h2>
+        <div class="kv"><span class="k" data-i18n="pj_penjual_k">Penjual</span><span class="v">Sulinda Manik &amp; Tumbur P.R. Sinaga</span></div>
+        <div class="kv"><span class="k" data-i18n="pj_pembeli_k">Pembeli</span><span class="v">Kharisma Leader T. Sinaga</span></div>
+        <div class="kv"><span class="k" data-i18n="pj_tanggal_k">Tanggal perjanjian</span><span class="v" data-i18n="pj_tanggal_v">24 Februari 2023 — Pematangsiantar</span></div>
+        <div class="kv"><span class="k" data-i18n="pj_tanah_k">Tanah</span><span class="v">Jl. Parapat, Kel. Tong Marimbun, Pematangsiantar</span></div>
+        <div class="kv"><span class="k" data-i18n="pj_shm_k">Sertifikat</span><span class="v" data-i18n="pj_shm_v">SHM 02.09.03.07.1.00042 &amp; SHM 02.09.03.07.1.00046 (termasuk area kolam renang 1.800 m²)</span></div>
+        <div class="kv"><span class="k" data-i18n="pj_harga_k">Harga tanah</span><span class="v">Rp1.200.000.000</span></div>
+        <div class="kv"><span class="k" data-i18n="pj_terbayar_k">Terbayar pada tanggal perjanjian</span><span class="v">Rp450.000.000</span></div>
+        <div class="kv"><span class="k" data-i18n="pj_sisa_k">Sisa hutang perjanjian</span><span class="v" data-i18n="pj_sisa_v">Rp750.000.000 — 7 angsuran tiap Desember 2025–2031</span></div>
+        <a class="docbtn" href="https://drive.google.com/file/d/1wdLQyXRLsLLgu0WPpZcFNR-fShSGbS2E/view?usp=drivesdk" target="_blank" rel="noopener"><span class="ic">📜</span><span><span class="t" data-i18n="doc_pj1_t">Surat Perjanjian — halaman 1 (PDF)</span><br><span class="d" data-i18n="doc_pj1_d">Isi perjanjian &amp; jadwal angsuran</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
+        <a class="docbtn" href="https://drive.google.com/file/d/1-8T_0bFhH6aHrBKgoi_OIRCKYb3RYgwi/view?usp=drivesdk" target="_blank" rel="noopener"><span class="ic">✍️</span><span><span class="t" data-i18n="doc_pj2_t">Surat Perjanjian — halaman 2, tanda tangan (PDF)</span><br><span class="d" data-i18n="doc_pj2_d">Tanda tangan penjual, pembeli &amp; saksi</span></span><span class="go" data-i18n="doc_open">Buka ›</span></a>
       </div>
 
       <div class="card">
@@ -422,6 +441,19 @@ id: {
   jad_h:'🗓️ Jadwal Pembayaran', jad_r:'bebas hutang Des 2031',
   jad_note:'Sudah membayar? Tekan <b>Tandai Lunas</b> — status & sisa utang di Tracker langsung diperbarui. Salah tekan? Bisa dibatalkan.',
   btn_mark:'Tandai Lunas', btn_cancel:'Batalkan', j_sisa:'sisa setelahnya',
+  graf_h:'📈 Grafik Pembayaran Hutang', graf_r:'total hutang', graf_lama:'Lama',
+  graf_legend:'🟢 Sudah dibayar (termasuk 10 hutang lama yang sudah lunas) &nbsp; 🟠 Terjadwal &nbsp; 🟡 Garis: sisa total hutang (angka dalam Rp jt)',
+  graf_sum:'Total seluruh hutang <b>{total}</b> • Sudah dibayar <b>{dibayar}</b> ({pct}) • Sisa <b>{sisa}</b>',
+  graf_note:'Batang pertama ("Lama") adalah gabungan 10 hutang lama yang sudah lunas. Batang Jan 27 adalah pinjaman Bg. David.',
+  j_land:'Jual/Beli Tanah — angsuran ke-{n} dari 7', j_land_last:'Jual/Beli Tanah — angsuran ke-7 dari 7 (terakhir)',
+  pj_h:'📜 Perjanjian Jual Beli Tanah', pj_penjual_k:'Penjual', pj_pembeli_k:'Pembeli',
+  pj_tanggal_k:'Tanggal perjanjian', pj_tanggal_v:'24 Februari 2023 — Pematangsiantar',
+  pj_tanah_k:'Tanah', pj_shm_k:'Sertifikat',
+  pj_shm_v:'SHM 02.09.03.07.1.00042 & SHM 02.09.03.07.1.00046 (termasuk area kolam renang 1.800 m²)',
+  pj_harga_k:'Harga tanah', pj_terbayar_k:'Terbayar pada tanggal perjanjian', pj_sisa_k:'Sisa hutang perjanjian',
+  pj_sisa_v:'Rp750.000.000 — 7 angsuran tiap Desember 2025–2031',
+  doc_pj1_t:'Surat Perjanjian — halaman 1 (PDF)', doc_pj1_d:'Isi perjanjian & jadwal angsuran',
+  doc_pj2_t:'Surat Perjanjian — halaman 2, tanda tangan (PDF)', doc_pj2_d:'Tanda tangan penjual, pembeli & saksi',
   lunas_h:'✅ Utang Sudah Lunas', lunas_r:'jangka pendek — semua selesai', lunas_badge:'10 / 10 LUNAS 🎉',
   lunas_total_pre:'Total pokok yang sudah dilunasi:', lunas_total_post:'. Prestasi besar keluarga — fondasi roadmap ini.',
   confirm_mark:'Tandai LUNAS pembayaran "{utang}" ({jadwal}, {jumlah})?', confirm_unmark:'Batalkan status Lunas untuk "{utang}"?',
@@ -518,6 +550,19 @@ en: {
   jad_h:'🗓️ Payment Schedule', jad_r:'debt-free Dec 2031',
   jad_note:'Already paid? Tap <b>Mark Paid</b> — the status & remaining debt in the Tracker update immediately. Tapped by mistake? You can undo it.',
   btn_mark:'Mark Paid', btn_cancel:'Undo', j_sisa:'remaining after',
+  graf_h:'📈 Debt Payment Chart', graf_r:'total debt', graf_lama:'Old',
+  graf_legend:'🟢 Already paid (including the 10 old paid-off debts) &nbsp; 🟠 Scheduled &nbsp; 🟡 Line: total debt remaining (figures in Rp million)',
+  graf_sum:'Total debt <b>{total}</b> • Already paid <b>{dibayar}</b> ({pct}) • Remaining <b>{sisa}</b>',
+  graf_note:'The first bar ("Old") aggregates the 10 old paid-off debts. The Jan 27 bar is the loan from Bg. David.',
+  j_land:'Land Purchase — installment {n} of 7', j_land_last:'Land Purchase — installment 7 of 7 (final)',
+  pj_h:'📜 Land Sale Agreement', pj_penjual_k:'Sellers', pj_pembeli_k:'Buyer',
+  pj_tanggal_k:'Agreement date', pj_tanggal_v:'24 February 2023 — Pematangsiantar',
+  pj_tanah_k:'Land', pj_shm_k:'Certificates',
+  pj_shm_v:'SHM 02.09.03.07.1.00042 & SHM 02.09.03.07.1.00046 (including the 1,800 m² swimming-pool area)',
+  pj_harga_k:'Land price', pj_terbayar_k:'Paid on the agreement date', pj_sisa_k:'Remaining agreement debt',
+  pj_sisa_v:'Rp750,000,000 — 7 installments every December 2025–2031',
+  doc_pj1_t:'Agreement Letter — page 1 (PDF)', doc_pj1_d:'Agreement contents & installment schedule',
+  doc_pj2_t:'Agreement Letter — page 2, signatures (PDF)', doc_pj2_d:'Signatures of sellers, buyer & witnesses',
   lunas_h:'✅ Paid-Off Debts', lunas_r:'short-term — all done', lunas_badge:'10 / 10 PAID OFF 🎉',
   lunas_total_pre:'Total principal already repaid:', lunas_total_post:'. A big family achievement — the foundation of this roadmap.',
   confirm_mark:'Mark the payment "{utang}" ({jadwal}, {jumlah}) as PAID OFF?', confirm_unmark:'Undo the paid-off status for "{utang}"?',
@@ -614,6 +659,19 @@ jp: {
   jad_h:'🗓️ 返済スケジュール', jad_r:'2031年12月に完済',
   jad_note:'支払い済みですか？<b>完済にする</b>を押すと、トラッカーのステータスと残高がすぐ更新されます。間違えて押しても取り消せます。',
   btn_mark:'完済にする', btn_cancel:'取り消す', j_sisa:'返済後の残高',
+  graf_h:'📈 へんさいグラフ', graf_r:'ぜんぶのしゃっきん', graf_lama:'むかし',
+  graf_legend:'🟢 しはらいずみ（むかしの10けんのしゃっきんをふくむ） &nbsp; 🟠 よてい &nbsp; 🟡 せん：しゃっきんののこり（すうじは Rp 100まんたんい）',
+  graf_sum:'しゃっきんぜんぶ <b>{total}</b> • しはらいずみ <b>{dibayar}</b>（{pct}） • のこり <b>{sisa}</b>',
+  graf_note:'いちばんひだりのバー（「むかし」）は、かんさいしたむかしのしゃっきん10けんのごうけいです。27ねん1がつのバーは Bg. David からのしゃっきんです。',
+  j_land:'とちのばいばい — 7かいのうち {n}かいめ', j_land_last:'とちのばいばい — 7かいのうち 7かいめ（さいご）',
+  pj_h:'📜 とちばいばいのけいやく', pj_penjual_k:'うりて', pj_pembeli_k:'かいて',
+  pj_tanggal_k:'けいやくのひ', pj_tanggal_v:'2023ねん2がつ24にち — Pematangsiantar',
+  pj_tanah_k:'とち', pj_shm_k:'しょうめいしょ',
+  pj_shm_v:'SHM 02.09.03.07.1.00042 & SHM 02.09.03.07.1.00046（プールのエリア 1,800 m²をふくむ）',
+  pj_harga_k:'とちのねだん', pj_terbayar_k:'けいやくのひにしはらいずみ', pj_sisa_k:'けいやくののこり',
+  pj_sisa_v:'Rp750,000,000 — 2025–2031ねん、まいとし12がつに7かい',
+  doc_pj1_t:'けいやくしょ — 1ページめ (PDF)', doc_pj1_d:'けいやくのないようとへんさいスケジュール',
+  doc_pj2_t:'けいやくしょ — 2ページめ、サイン (PDF)', doc_pj2_d:'うりて・かいて・しょうにんのサイン',
   lunas_h:'✅ 完済した負債', lunas_r:'短期 — すべて完了', lunas_badge:'10 / 10 完済 🎉',
   lunas_total_pre:'返済済みの元本合計：', lunas_total_post:'。家族の大きな成果 — このロードマップの土台です。',
   confirm_mark:'「{utang}」（{jadwal}、{jumlah}）を完済にしますか？', confirm_unmark:'「{utang}」の完済ステータスを取り消しますか？',
@@ -771,6 +829,12 @@ function findAset(kata){
   return null;
 }
 
+// Nama tampil angsuran tanah sesuai perjanjian (7 angsuran Des 2025–2031)
+function landName(n){ return n >= 7 ? t('j_land_last') : tr('j_land', {n:n}); }
+function bln(m, y){ return LANG === 'jp' ? (y + 'ねん' + m + 'がつ') : (MONTHS[LANG][m-1] + ' ' + y); }
+function blnShort(m, y){ return LANG === 'jp' ? (String(y).slice(2) + '/' + m) : (MONTHS[LANG][m-1] + ' ' + String(y).slice(2)); }
+var JNAME = {}; // no jadwal -> nama tampil (untuk dialog konfirmasi)
+
 function render(){
   if(!DATA || !DATA.ok) return;
   var p = DATA.posisi;
@@ -818,9 +882,18 @@ function render(){
     else bar = '<div class="note" style="margin-top:4px">' + t('u_david_note') + '</div>';
     return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="kv" style="border:none;padding:0"><span class="k" style="color:var(--ink);font-weight:600">' + u.jenis + '</span><span class="v">' + t('u_sisa_pre') + fmtJt(u.sisa) + '</span></div>' + bar + '</div>';
   }).join('');
-  document.getElementById('jEdit').innerHTML = DATA.jadwal.map(function(j){
+  // Angsuran tanah ke-1 & ke-2 (Des 2025 & Des 2026) sudah lunas — baris statis
+  var jStatic = [[1, 2025, 650e6], [2, 2026, 550e6]].map(function(a){
+    return '<div class="jrow"><div><div class="u">' + landName(a[0]) + '</div><div class="s">' + bln(12, a[1]) + ' • ' + fmt(100e6) + ' • ' + t('j_sisa') + ' ' + fmtJt(a[2]) + '</div></div>' +
+      '<span class="pill lunas">' + t('lunas_word') + '</span></div>';
+  }).join('');
+  var landIdx = 2; JNAME = {};
+  document.getElementById('jEdit').innerHTML = jStatic + (DATA.jadwal||[]).map(function(j){
     var lunas = String(j.status||'').toLowerCase().indexOf('lunas')>=0;
-    return '<div class="jrow"><div><div class="u">' + j.utang + '</div><div class="s">' + j.jadwal + ' • ' + fmt(j.jumlah) + ' • ' + t('j_sisa') + ' ' + fmtJt(j.sisaSetelah) + '</div></div>' +
+    var nama = j.utang;
+    if (String(j.utang||'').toLowerCase().indexOf('tanah') >= 0) { landIdx++; nama = landName(landIdx); }
+    JNAME[j.no] = nama;
+    return '<div class="jrow"><div><div class="u">' + nama + '</div><div class="s">' + j.jadwal + ' • ' + fmt(j.jumlah) + ' • ' + t('j_sisa') + ' ' + fmtJt(j.sisaSetelah) + '</div></div>' +
       (lunas
         ? '<button class="btn warn small" onclick="debtAct(' + j.no + ',false)">' + t('btn_cancel') + '</button>'
         : '<button class="btn small" onclick="debtAct(' + j.no + ',true)">' + t('btn_mark') + '</button>') + '</div>';
@@ -849,6 +922,7 @@ function render(){
     : t('sav_none');
 
   renderChart();
+  renderDebtChart();
   var rows = DATA.riwayat.slice().reverse().map(function(r){
     return '<tr><td>' + bulanLabel(r.tanggal) + '</td><td>' + fmtJt(r.deposito) + '</td><td>' + fmtJt(r.saham) + '</td><td>' + fmtJt(r.kas) + '</td><td><b>' + fmtJt(r.total) + '</b></td></tr>';
   }).join('');
@@ -879,6 +953,81 @@ function renderChart(){
     line('total','#1D9D5F') + line('deposito','#C9920E') + dots('total','#1D9D5F') + dots('deposito','#C9920E') + labels +
     '<text x="' + X(r.length-1) + '" y="' + (Y(last.total)-8) + '" font-size="11" font-weight="700" fill="#1D9D5F" text-anchor="end">' + fmtJt(last.total) + '</text></svg>' +
     '<div class="mut" style="font-size:11.5px">' + t('chart_legend') + '</div>';
+}
+
+function renderDebtChart(){
+  var el = document.getElementById('debtChart');
+  if (!el) return;
+  var totalLunas = DATA.totalLunas || 0;
+  var land = null, david = null;
+  (DATA.utangBerjalan||[]).forEach(function(u){ if (u.jenis.toLowerCase().indexOf('tanah')>=0) land = u; else david = u; });
+  var landPokok = land ? (land.pokok || 1200e6) : 1200e6;
+  var jadwal = DATA.jadwal || [];
+  var davidJ = null, landJ = [];
+  jadwal.forEach(function(j){
+    var nm = String(j.utang||'').toLowerCase();
+    if (nm.indexOf('tanah') >= 0) landJ.push(j);
+    else if (nm.indexOf('david') >= 0) davidJ = j;
+  });
+  var davidPokok = Math.max(david ? (david.sisa||0) : 0, davidJ ? (davidJ.jumlah||0) : 0, 72e6);
+  function isLunas(j){ return !!j && String(j.status||'').toLowerCase().indexOf('lunas') >= 0; }
+  var staticLand = [100e6, 100e6, 100e6, 100e6, 150e6];
+  var bars = [
+    { label: t('graf_lama'), amt: totalLunas, paid: true },
+    { label: blnShort(2, 2023), amt: 450e6, paid: true },
+    { label: blnShort(12, 2025), amt: 100e6, paid: true },
+    { label: blnShort(12, 2026), amt: 100e6, paid: true },
+    { label: blnShort(1, 2027), amt: davidJ ? davidJ.jumlah : davidPokok, paid: isLunas(davidJ) }
+  ];
+  for (var i = 0; i < 5; i++) {
+    bars.push({ label: blnShort(12, 2027 + i), amt: landJ[i] ? landJ[i].jumlah : staticLand[i], paid: isLunas(landJ[i]) });
+  }
+  var totalPokok = totalLunas + landPokok + davidPokok;
+  var cum = 0, sisa = bars.map(function(b){ cum += b.amt; return totalPokok - cum; });
+  var lastPaid = 0;
+  bars.forEach(function(b, i){ if (b.paid) lastPaid = i; });
+  var sisaNow = (DATA.posisi && DATA.posisi.sisaUtang != null) ? DATA.posisi.sisaUtang : sisa[lastPaid];
+  var sudah = totalPokok - sisaNow;
+
+  var W = 500, H = 210, PL = 10, PR = 10, PT = 20, PB = 24;
+  var maxV = Math.max.apply(null, sisa) * 1.1;
+  var slot = (W - PL - PR) / bars.length, barW = 30;
+  function X(i){ return PL + slot * i + slot / 2; }
+  function Y(v){ return PT + (H - PT - PB) * (1 - v / maxV); }
+  function jtLbl(n){
+    var v = Math.round(n / 1e5) / 10;
+    var s2 = (v % 1 === 0) ? String(v) : v.toFixed(1);
+    return LANG === 'id' ? s2.replace('.', ',') : s2;
+  }
+  function sisaLbl(n){ return Math.round(n / 1e6).toLocaleString(LOCALES[LANG]); }
+  function fmtJt2(n){ // Rp jt dengan 2 desimal (JP tetap format 億/万)
+    if (LANG === 'jp') return fmtJt(n);
+    return 'Rp ' + (n / 1e6).toLocaleString(LOCALES[LANG], {maximumFractionDigits: 2}) + (LANG === 'en' ? ' m' : ' jt');
+  }
+  var base = Y(0);
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%">';
+  svg += '<line x1="' + PL + '" y1="' + base + '" x2="' + (W - PR) + '" y2="' + base + '" stroke="var(--line)" stroke-width="1"/>';
+  bars.forEach(function(b, i){
+    var y = Y(b.amt);
+    svg += '<rect x="' + (X(i) - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + Math.max(2, base - y).toFixed(1) + '" rx="3" fill="' + (b.paid ? '#1D9D5F' : '#E8B04B') + '"/>';
+    svg += '<text x="' + X(i).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" font-size="10" font-weight="700" fill="var(--ink)" text-anchor="middle">' + jtLbl(b.amt) + '</text>';
+    svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" font-size="10" fill="var(--mute)" text-anchor="middle">' + b.label + '</text>';
+  });
+  svg += '<polyline fill="none" stroke="#C9920E" stroke-width="2.5" points="' +
+    sisa.map(function(v, i){ return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ') + '"/>';
+  sisa.forEach(function(v, i){
+    svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.5" fill="#C9920E"/>';
+  });
+  [0, lastPaid, sisa.length - 1].forEach(function(i){
+    var anchor = i === 0 ? 'start' : (i === sisa.length - 1 ? 'end' : 'middle');
+    var dx = i === 0 ? -6 : (i === sisa.length - 1 ? 6 : 0);
+    svg += '<text x="' + (X(i) + dx).toFixed(1) + '" y="' + (Y(sisa[i]) - 8).toFixed(1) + '" font-size="11" font-weight="800" fill="#C9920E" text-anchor="' + anchor + '">' + sisaLbl(sisa[i]) + '</text>';
+  });
+  svg += '</svg>';
+  el.innerHTML = svg +
+    '<div class="mut" style="font-size:11.5px">' + t('graf_legend') + '</div>' +
+    '<p class="note" style="margin-top:6px">' + tr('graf_sum', { total: fmtJt2(totalPokok), dibayar: fmtJt2(sudah), pct: pctTxt(sudah, totalPokok), sisa: fmtJt2(sisaNow) }) + '</p>' +
+    '<p class="note">' + t('graf_note') + '</p>';
 }
 
 function fmtInput(n){
@@ -977,8 +1126,9 @@ function submitSavings(){
 
 function debtAct(no, paid){
   var j = (DATA.jadwal||[]).filter(function(x){ return x.no === no })[0];
-  var msg = paid ? tr('confirm_mark', {utang:j.utang, jadwal:j.jadwal, jumlah:fmt(j.jumlah)})
-                 : tr('confirm_unmark', {utang:j.utang});
+  var nama = JNAME[no] || j.utang;
+  var msg = paid ? tr('confirm_mark', {utang:nama, jadwal:j.jadwal, jumlah:fmt(j.jumlah)})
+                 : tr('confirm_unmark', {utang:nama});
   if(!confirm(msg)) return;
   post({ action: paid ? 'debtPaid' : 'debtUnpaid', jadwalNo: no }, null).then(function(d){
     if(d) toast('✓ ' + (d.written || t('toast_debt')));
